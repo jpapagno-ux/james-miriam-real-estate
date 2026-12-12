@@ -1,0 +1,36 @@
+// A clearly marked stand-in for photography that has not been supplied or cleared.
+// It never imitates a real place: flat tonal bands and a caption stating what belongs here.
+// Replaced by a Cloudinary image once an approved, rights-cleared asset exists.
+
+type Tone = "navy" | "espresso" | "sand";
+
+export function Slot({
+  brief,
+  tone = "navy",
+  className = "",
+  parallax = false,
+  quiet = false,
+}: {
+  brief: string;
+  tone?: Tone;
+  className?: string;
+  parallax?: boolean;
+  quiet?: boolean; // hide the visible caption where a neighbouring element already states it
+}) {
+  return (
+    <div className={`slot slot-${tone} ${className}`} role="img" aria-label={`Placeholder. Photography to be supplied: ${brief}`}>
+      <div className={`slot-art${parallax ? " parallax" : ""}`} aria-hidden="true">
+        <span className="slot-band b1" />
+        <span className="slot-band b2" />
+        <span className="slot-band b3" />
+        <span className="slot-horizon" />
+      </div>
+      {quiet ? null : (
+        <p className="slot-tag" aria-hidden="true">
+          <span>Preview placeholder</span>
+          {brief}
+        </p>
+      )}
+    </div>
+  );
+}

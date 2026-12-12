@@ -21,6 +21,10 @@ One row per decision. Decisions change only by pull request.
 | D-03a | 2026-12-08 | Brown Harris Stevens is a go for the site, as stated by James. Written BHS brand and advertising standards are still to be filed. | James | Chat |
 | D-06a | 2026-12-08 | Barrier-island live feeds come later. Until then a small curated set of properties is entered manually (Airtable and Cloudinary), limited to properties the team is permitted to advertise. | James | Chat |
 | D-19 | 2026-12-08 | Build order: foundation (01A) and calculators (06B) first. Code in a new private GitHub repository; no Vercel project yet. | James | Chat |
+| C-01 | 2026-12-12 | Addendum C (Premium Design & Digital Experience) adopted; filed at `docs/charter/ADDENDUM-C.md`. Stages run A to I, each reviewed before the next. | James | Chat |
+| C-02 | 2026-12-12 | No animation library. CSS transitions, CSS scroll-driven animation and one IntersectionObserver cover Stage C. Revisit only if a later stage needs timeline or pinned-scroll scenes. | Build decision, for review | Stage A–C report |
+| C-03 | 2026-12-12 | Vercel project `james-miriam-real-estate` created under James Papagno Projects, linked to this repository, Vercel sign-in required on all deployments. | James | Chat |
+| C-04 | 2026-12-12 | The concept boards are AI-generated references for layout only. They are not stored in the repository, cropped or published. | Asset handoff note | Visual handoff README |
 
 ## Open
 
@@ -43,3 +47,6 @@ One row per decision. Decisions change only by pull request.
 | D-16 | How lending experience is described for James and Miriam under BHS rules | James with BHS | 02A |
 | D-17 | Relationship to jamespapagno.com, Miriam Papagno Market Central and the Islanders-Home repository | James & Miriam | 02A |
 | D-20 | Verify published contact details in `lib/site.ts`; add Miriam's | James & Miriam | 02A |
+| D-21 | Tailwind CSS: migrate the existing plain-CSS token system to Tailwind, as Addendum C lists it, or keep plain CSS | James | Stage D |
+| D-22 | Make the GitHub repository private; until then the supplied couple photograph stays out of it | James | Now |
+| D-23 | Approve or replace the draft lifestyle line for each place in `lib/places.ts` | James & Miriam | Stage F |
