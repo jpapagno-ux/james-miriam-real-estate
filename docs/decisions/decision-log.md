@@ -69,3 +69,7 @@ Instructed by James in conversation on 12 December 2026.
 | E-06 | `/properties/barrier-islands/` is opened for review with examples only. | The charter rule stands: no barrier-island inventory is advertised without a recorded permission or confirmed feed coverage. |
 
 Open: D-25 map-tile provider and key. D-26 verified facts for the six examples (two have none). D-27 area boundaries on the map (not drawn: no boundary data has been supplied, and none is invented).
+
+| E-07 | The property chat is named **J&M Property Advisor** and runs on a Base44 app of the same name (app ID `6b1d8a5b05c2cf8cbbb4321a`). | Phase 1: answers from one property's recorded facts, uses this site's ownership calculator output, and files showing requests in Base44. The site reaches it through `/api/advisor/` using `ADVISOR_URL`. Not connected until the Base44 app is published and that variable is set. |
+
+Open: D-28 publish the Base44 app and set `ADVISOR_URL` in Vercel. D-29 the advisor's two endpoints are open to anyone who has their address; add a shared secret or rate limit before public launch. D-30 the advisor holds its own copy of the six properties' facts, to be replaced by published content.

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import "../app/property.css";
 import type { Attribution, Listing } from "@/lib/idx/shared/types";
+import { advisorName, calculatorBrief } from "@/lib/advisor";
 import { areas } from "@/lib/areas";
 import { site } from "@/lib/site";
 import { AreaTag, areaStyle } from "./AreaTag";
+import { AskAdvisor } from "./AskAdvisor";
 import { Slot } from "./Slot";
 
 // The shared presentation layer for every area. It receives one listing and that
@@ -246,13 +248,7 @@ export function PropertyDetail({ listing, attribution }: { listing: Listing; att
           <a href={site.contact.phoneHref} className="button ghost">
             Call {site.contact.phone}
           </a>
-          <div className="panel-ask">
-            <p className="panel-ask-title">Ask about this property</p>
-            <p>
-              Perspective™, our AI advisor, will answer questions about this property here and hand the conversation to
-              us when you want a person. It is not connected in this preview.
-            </p>
-          </div>
+          <AskAdvisor listingId={listing.listingId} tools={calculatorBrief(listing)} name={advisorName} />
           <p className="panel-lang" lang="es">
             {site.language}
           </p>

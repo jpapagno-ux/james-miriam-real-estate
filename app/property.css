@@ -517,3 +517,126 @@
   text-decoration: underline;
   color: var(--navy);
 }
+
+/* Ask about this property */
+.advisor-about {
+  font-size: var(--text-sm);
+}
+.advisor-log {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 12px 0;
+  padding: 12px;
+  background: rgba(244, 240, 233, 0.08);
+  border: 1px solid rgba(244, 240, 233, 0.25);
+}
+.advisor-log p {
+  margin: 0 0 12px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.advisor-log p:last-child {
+  margin-bottom: 0;
+}
+.advisor-who {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.advisor-user {
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+}
+.advisor-starters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.advisor button {
+  font: inherit;
+  font-size: var(--text-sm);
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  text-align: left;
+}
+.advisor button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.advisor button[type="submit"] {
+  background: var(--ivory);
+  color: var(--navy);
+  border-color: var(--ivory);
+  text-align: center;
+}
+.advisor label {
+  display: block;
+  font-size: var(--text-sm);
+  margin-bottom: 6px;
+}
+.advisor input:not([type="checkbox"]),
+.advisor textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--navy);
+  background: var(--paper);
+  border: 1px solid var(--ivory);
+}
+.advisor-row {
+  display: flex;
+  gap: 8px;
+}
+.advisor-row input {
+  flex: 1;
+}
+.advisor-handoff {
+  width: 100%;
+  margin-top: 12px;
+  text-align: center !important;
+}
+.advisor-lead {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 240, 233, 0.3);
+}
+.advisor-lead label {
+  margin-bottom: 12px;
+}
+.advisor-lead-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+.advisor-consent {
+  display: flex !important;
+  gap: 10px;
+  align-items: flex-start;
+}
+.advisor-consent input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+}
+.advisor-note {
+  font-size: var(--text-sm);
+  margin: 8px 0;
+}
+
+/* The contact panel now holds the chat, so it scrolls inside itself when taller than the screen */
+@media (min-width: 1024px) {
+  .property-panel {
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+}

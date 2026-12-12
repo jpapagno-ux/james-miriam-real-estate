@@ -5,6 +5,7 @@ import { exampleListings as bi, exampleAttribution as biAttr } from "@/lib/curat
 import { sampleListings as sfSample } from "@/lib/idx/south-florida/sample";
 import { sampleListings as fkSample } from "@/lib/idx/florida-keys/sample";
 import { listingParam } from "@/lib/idx/shared/types";
+import { calculatorBrief } from "@/lib/advisor";
 
 // Read together here only, to prove the three areas stay apart and nothing is passed off as real.
 const all = [...sf, ...fk, ...bi];
@@ -49,5 +50,23 @@ describe("example listings", () => {
     const everything = [...all, ...sfSample, ...fkSample];
     expect(new Set(everything.map((l) => l.listingId)).size).toBe(everything.length);
     expect(new Set(everything.map(listingParam)).size).toBe(everything.length);
+  });
+});
+
+describe("advisor calculator brief", () => {
+  it("is only produced when a price is known, and labels its inputs as examples", () => {
+    for (const l of all) {
+      const brief = calculatorBrief(l);
+      if (l.price == null) expect(brief).toBeUndefined();
+      else {
+        expect(brief).toMatch(/example figure, not a quote/);
+        expect(brief).toContain(l.price.toLocaleString("en-US"));
+        expect(brief!.length).toBeLessThanOrEqual(1500);
+      }
+    }
+  });
+  it("uses the island calculator outside South Florida", () => {
+    expect(calculatorBrief(sf[0]!)).toMatch(/tools\/home-ownership-cost/);
+    expect(calculatorBrief(fk[1]!)).toMatch(/tools\/island-ownership-cost/);
   });
 });
