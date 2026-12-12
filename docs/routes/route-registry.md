@@ -1,0 +1,47 @@
+# Route registry — JPMP-WEB-001
+
+No route goes live until it is listed here with a template and an index rule. All URLs are lowercase, hyphenated and end with a slash.
+
+Status: **Built** (real page), **Holding** (placeholder, noindex), **Planned** (not in the app yet), **Reserved** (not to be created until a condition is met).
+
+The whole site is noindex until launch is approved. The Index column is the rule that applies after launch.
+
+| Route | Template | Index | Status | Session |
+| --- | --- | --- | --- | --- |
+| `/` | Home | Yes | Built (foundation version) | 01A; full page 02A |
+| `/buy/` | Advisory hub | Yes | Holding | 02B |
+| `/buy/[topic]/` | Advisory page | Yes | Planned | 02B |
+| `/sell/` | Advisory hub | Yes | Holding | 02B |
+| `/sell/luxury-home-strategy/` | Advisory page | Yes | Planned | 02B |
+| `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
+| `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
+| `/properties/` | Properties gateway | Yes | Holding | 03A |
+| `/properties/south-florida/` | Property search | Base URL only | Planned | 03A |
+| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03A |
+| `/properties/florida-keys/` | Property search | Base URL only | Planned | 03B |
+| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03B |
+| `/properties/barrier-islands/` | Curated properties, then feed | To set | Reserved until permission records exist (D-06) | Later |
+| Search URLs with filter, sort or page parameters | Property search | No | Planned | 03A, 03B |
+| `/places/` | Places hub | Yes | Holding | 04A |
+| `/places/south-florida/`, `/places/florida-keys/`, `/places/barrier-islands/` | Region hub | Yes | Planned | 04A |
+| `/places/[region]/[community]/` (15 communities) | Community | Yes | Planned | 04A |
+| `/islanders-home/` | Islanders Home hub | Yes | Holding | 04B |
+| `/islanders-home/[guide]/` | Island guide | Yes | Planned | 04B |
+| `/our-story/` | Our Story | Yes | Holding | 02A |
+| `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Advisor profile | Yes | Planned | 02A |
+| `/perspectives/` | Editorial index | Yes | Holding | 05A |
+| `/perspectives/[slug]/` | Article | Yes | Planned | 05A |
+| `/case-studies/` | Case study index | Yes | Holding | 05A |
+| `/case-studies/[slug]/` | Case study | Verified and consented only | Planned | 05A |
+| `/tools/` | Tools hub | Yes | **Built** | 06B |
+| `/tools/home-ownership-cost/` | Calculator | Yes | **Built** | 06B |
+| `/tools/seller-net-proceeds/` | Calculator | Yes | **Built** | 06B |
+| `/tools/investment-return/` | Calculator | Yes | **Built** | 06B |
+| `/tools/island-ownership-cost/` | Calculator | Yes | **Built** | 06B |
+| `/contact/` | Contact | Yes | Holding | 02A |
+| `/legal/privacy/`, `/terms/`, `/accessibility/`, `/fair-housing/`, `/mls-disclosures/` | Legal | Yes | Holding, awaiting approved text | 08A |
+| `/es/` | To set | Pending D-07 | Reserved | — |
+| `/studio/` | Sanity Studio | No | Planned | 01B |
+| `/robots.txt` | System | n/a | Built: disallows everything until launch | 01A |
+| `/sitemap.xml` | System | n/a | Planned | 07A |
+| Not-found page | Not found | No | Built | 01A |
