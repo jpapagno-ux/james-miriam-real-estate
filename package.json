@@ -2,17 +2,20 @@
   "name": "james-miriam-real-estate",
   "version": "0.1.0",
   "private": true,
-  "description": "JPMP-WEB-001 — James & Miriam Papagno, Real Estate & Lifestyle Advisory",
+  "description": "JPMP-WEB-001 \u2014 James & Miriam Papagno, Real Estate & Lifestyle Advisory",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prebuild": "node scripts/copy-map-worker.mjs",
+    "predev": "node scripts/copy-map-worker.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/jost": "^5.3.1",
+    "maplibre-gl": "^6.22.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

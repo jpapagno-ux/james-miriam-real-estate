@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PropertyCard, SampleBanner } from "@/components/Property";
-import { sampleAttribution, sampleListings, sampleParam } from "@/lib/idx/florida-keys/sample";
+import { AreaProperties } from "@/components/AreaProperties";
+import { exampleAttribution, exampleListings } from "@/lib/idx/florida-keys/examples";
+import { sampleAttribution, sampleListings } from "@/lib/idx/florida-keys/sample";
 
-// The Florida Keys property search. This file imports only the Florida Keys feed.
-// The feed is not connected: the page shows one invented sample so the design can be reviewed.
+// Florida Keys properties. This file imports only the Florida Keys source.
+// The feed is not connected: the page shows examples for private review and one invented sample.
 
 export const metadata: Metadata = {
   title: "Florida Keys Properties",
@@ -13,33 +13,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function FeedPage() {
+export default function AreaPage() {
   return (
-    <section className="section">
-      <div className="wrap">
-        <p className="eyebrow">Properties</p>
-        <h1>Florida Keys Properties</h1>
-        <p className="lede">Homes from Key Largo to Key West. This search runs on its own listing source, separate from South Florida.</p>
-        <p className="notice">
-          The live listing feed is not connected yet. Search, filters, map and saved properties arrive with it. Below
-          is one sample listing so the property page can be reviewed.
-        </p>
-        <div className="pcard-grid">
-          {sampleListings.map((l) => (
-            <PropertyCard key={l.listingId} listing={l} href={`/properties/florida-keys/${sampleParam(l)}/`} />
-          ))}
-        </div>
-        <SampleBanner />
-        <p className="property-disclaimer">{sampleAttribution.disclaimer}</p>
-        <div className="actions">
-          <Link href="/places/florida-keys/" className="button ghost">
-            Florida Keys places
-          </Link>
-          <Link href="/contact/" className="button">
-            Let’s Talk
-          </Link>
-        </div>
-      </div>
-    </section>
+    <AreaProperties
+      area="florida-keys"
+      intro="Homes from Key Largo to Key West. This search runs on its own listing source, separate from South Florida."
+      notice="The live listing feed is not connected yet. Filters, saved properties and search-as-you-move arrive with it. The map and the properties below are examples for private review."
+      listings={[...exampleListings, ...sampleListings]}
+      disclaimers={[exampleAttribution.disclaimer, sampleAttribution.disclaimer]}
+      placesHref="/places/florida-keys/"
+    />
   );
 }

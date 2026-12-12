@@ -4,15 +4,19 @@
 
 export type FeedId = "south-florida" | "florida-keys";
 
+// An area a listing is shown under. The two feeds are licensed MLS sources. The barrier
+// islands have no feed: properties there are curated by hand, one permission at a time.
+export type AreaId = FeedId | "barrier-islands";
+
 export type Attribution = {
-  feed: FeedId;
+  feed: AreaId;
   disclaimer: string;
   copyright: string;
   lastRefreshed: string; // ISO timestamp reported by the feed
 };
 
 export type Listing = {
-  feed: FeedId;
+  feed: AreaId;
   listingId: string; // exactly as issued by the MLS
   status: string;
   price: number | null;
@@ -39,9 +43,23 @@ export type Listing = {
   // True only for the invented examples used to review the design. A sample is never
   // a real property and is never shown once a licensed feed is connected.
   isSample?: boolean;
+  // True for a real property listed by another brokerage, used only on the protected
+  // preview to test layout, map and tools. Facts are unverified, no listing photograph or
+  // listing description is copied, and the entry is removed before any public launch.
+  isExample?: boolean;
+  sourceUrl?: string; // where the property is publicly listed
+  factsAsOf?: string; // plain-language note on where and when the facts were read
+  lat?: number;
+  lng?: number;
+  approximateLocation?: boolean; // the pin is an estimate, not the parcel
+  imageNote?: string; // caption shown with every image, e.g. that it is AI-generated
 };
 
 export type SearchResult = { listings: Listing[]; nextCursor: string | null; attribution: Attribution };
+
+// The URL segment for a listing: address slug, then the listing ID.
+export const listingParam = (l: Listing) => `${l.slug}-${l.listingId.toLowerCase()}`;
+export const findByParam = (list: Listing[], param: string) => list.find((l) => listingParam(l) === param);
 
 export interface IdxAdapter {
   readonly feed: FeedId;

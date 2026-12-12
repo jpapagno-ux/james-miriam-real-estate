@@ -16,11 +16,12 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
 | `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
 | `/properties/` | Properties gateway | Yes | Holding | 03A |
-| `/properties/south-florida/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03A |
-| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-SF-0001`) | Stage E (part) |
-| `/properties/florida-keys/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03B |
-| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-FK-0001`) | Stage E (part) |
-| `/properties/barrier-islands/` | Curated properties, then feed | To set | Reserved until permission records exist (D-06) | Later |
+| `/properties/south-florida/` | Property search with map | Base URL only | **Built for review**: map, two unverified examples, one invented sample; feed not connected | Stage E (part) |
+| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples and examples never indexed | **Template built**: `SAMPLE-SF-0001`, `EXAMPLE-SF-0001`, `EXAMPLE-SF-0002` | Stage E (part) |
+| `/properties/florida-keys/` | Property search with map | Base URL only | **Built for review**: map, two unverified examples, one invented sample; feed not connected | Stage E (part) |
+| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples and examples never indexed | **Template built**: `SAMPLE-FK-0001`, `EXAMPLE-FK-0001`, `EXAMPLE-FK-0002` | Stage E (part) |
+| `/properties/barrier-islands/` | Curated properties with map (no feed) | To set | **Built for review** with two unverified examples. Nothing may be advertised here until a permission record exists (D-06) | Stage E (part) |
+| `/properties/barrier-islands/[address-slug]-[listing-id]/` | Property detail | Examples never indexed | **Template built**: `EXAMPLE-BI-0001`, `EXAMPLE-BI-0002` | Stage E (part) |
 | Search URLs with filter, sort or page parameters | Property search | No | Planned | 03A, 03B |
 | `/places/` | Places hub | Yes | Holding | 04A |
 | `/places/south-florida/`, `/places/florida-keys/`, `/places/barrier-islands/` | Region hub | Yes | Holding | 04A |

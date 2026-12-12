@@ -48,7 +48,9 @@ function PropertiesPanel() {
         <span className="mega-sub">Key Largo · Islamorada · Marathon · Lower Keys · Key West</span>
       </Link>
       <p className="mega-note">
-        Two separate property searches, each with its own listing source. <Link href="/properties/">About our property search</Link>
+        Two separate property searches, each with its own listing source. Barrier-island homes are chosen by hand:{" "}
+        <Link href="/properties/barrier-islands/">Barrier Islands properties</Link>.{" "}
+        <Link href="/properties/">About our property search</Link>
       </p>
     </div>
   );
@@ -281,6 +283,9 @@ export function Header() {
                   </li>
                   <li>
                     <Link href="/properties/florida-keys/">Florida Keys search</Link>
+                  </li>
+                  <li>
+                    <Link href="/properties/barrier-islands/">Barrier Islands properties</Link>
                   </li>
                 </ul>
               </details>

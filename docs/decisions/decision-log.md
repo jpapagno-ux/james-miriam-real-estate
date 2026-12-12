@@ -54,3 +54,18 @@ One row per decision. Decisions change only by pull request.
 | D-22 | Make the GitHub repository private; until then the supplied couple photograph stays out of it | James | Now |
 | D-23 | Approve or replace the draft lifestyle line for each place in `lib/places.ts` | James & Miriam | Stage F |
 | D-24 | MLS answers to three questions: may other brokers' listings be shown as picks, may listing data be used by an AI assistant, may property pages be indexed | James with BHS | Before Stage E completes |
+
+## Stage E additions (12 December 2026)
+
+Instructed by James in conversation on 12 December 2026.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| E-01 | Six real properties listed by other brokerages are used as **private examples** on the protected preview. | Facts come from public pages and are marked unverified. No listing photograph or listing description is copied. Unknown facts are left blank. Remove before any public launch. |
+| E-02 | Each example carries one **AI-generated sample image**, captioned as not being the property. | Stored in Cloudinary under `jpmp-real-estate/properties/<slug>/ai-sample-hero`. |
+| E-03 | Airtable base "JPMP-WEB-001 — Curated Properties" (Properties, Media) and the Cloudinary folders were created. | The site does not read from Airtable yet: the example data in the repo is a hand-made copy. A read token in Vercel is needed to connect it. |
+| E-04 | Each area has an accent colour, an emblem and a written tag: South Florida "Bay" `#1f5673`, Florida Keys "Reef" `#095f58`, Barrier Islands "Shell" `#963f29`. | Colour is never the only signal. Contrast is tested in `tests/areas.test.ts`. |
+| E-05 | Map search uses MapLibre, one map per area, with grouped pins and no scroll capture. | Until `NEXT_PUBLIC_MAP_STYLE_URL` is set, the preview uses OpenStreetMap's public tiles, which are for light testing only and must be replaced before launch. |
+| E-06 | `/properties/barrier-islands/` is opened for review with examples only. | The charter rule stands: no barrier-island inventory is advertised without a recorded permission or confirmed feed coverage. |
+
+Open: D-25 map-tile provider and key. D-26 verified facts for the six examples (two have none). D-27 area boundaries on the map (not drawn: no boundary data has been supplied, and none is invented).
