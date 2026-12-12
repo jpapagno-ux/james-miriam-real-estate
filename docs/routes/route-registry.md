@@ -16,10 +16,10 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
 | `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
 | `/properties/` | Properties gateway | Yes | Holding | 03A |
-| `/properties/south-florida/` | Property search | Base URL only | Holding | 03A |
-| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03A |
-| `/properties/florida-keys/` | Property search | Base URL only | Holding | 03B |
-| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03B |
+| `/properties/south-florida/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03A |
+| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-SF-0001`) | Stage E (part) |
+| `/properties/florida-keys/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03B |
+| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-FK-0001`) | Stage E (part) |
 | `/properties/barrier-islands/` | Curated properties, then feed | To set | Reserved until permission records exist (D-06) | Later |
 | Search URLs with filter, sort or page parameters | Property search | No | Planned | 03A, 03B |
 | `/places/` | Places hub | Yes | Holding | 04A |

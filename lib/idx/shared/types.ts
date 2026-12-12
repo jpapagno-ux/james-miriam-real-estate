@@ -22,6 +22,23 @@ export type Listing = {
   listingOffice: string;
   sourceUpdatedAt: string;
   fetchedAt: string;
+  // Presentation fields, normalized from each feed's own field names.
+  slug?: string; // address slug used in the URL, before the listing ID
+  headline?: string;
+  locality?: string; // city or island
+  communityHref?: string; // the matching community guide on this site
+  propertyType?: string;
+  bedrooms?: number;
+  bathrooms?: number;
+  livingAreaSqFt?: number;
+  lotSizeSqFt?: number;
+  yearBuilt?: number;
+  description?: string;
+  highlights?: string[];
+  photoBriefs?: string[]; // stand-ins until feed photography is authorized
+  // True only for the invented examples used to review the design. A sample is never
+  // a real property and is never shown once a licensed feed is connected.
+  isSample?: boolean;
 };
 
 export type SearchResult = { listings: Listing[]; nextCursor: string | null; attribution: Attribution };

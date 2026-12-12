@@ -32,4 +32,19 @@ describe("IDX feed separation", () => {
       expect(code, f).not.toMatch(/from\s+["'][^"']*(south-florida|florida-keys)/);
     }
   });
+
+  it("each feed's routes import only that feed", () => {
+    const routes = path.resolve(__dirname, "..", "app", "(site)", "properties");
+    for (const f of files(path.join(routes, "south-florida"))) {
+      expect(readFileSync(f, "utf8"), f).not.toMatch(/idx\/florida-keys/);
+    }
+    for (const f of files(path.join(routes, "florida-keys"))) {
+      expect(readFileSync(f, "utf8"), f).not.toMatch(/idx\/south-florida/);
+    }
+  });
+
+  it("the shared property components import from neither feed", () => {
+    const code = readFileSync(path.resolve(__dirname, "..", "components", "Property.tsx"), "utf8");
+    expect(code).not.toMatch(/idx\/(south-florida|florida-keys)/);
+  });
 });
