@@ -1,0 +1,35 @@
+// The one listing shape both feeds normalize to. `feed` is required so that
+// source identity can never be dropped between an MLS and the page.
+// No adapter is implemented yet: each waits for its MLS licence and written rules.
+
+export type FeedId = "south-florida" | "florida-keys";
+
+export type Attribution = {
+  feed: FeedId;
+  disclaimer: string;
+  copyright: string;
+  lastRefreshed: string; // ISO timestamp reported by the feed
+};
+
+export type Listing = {
+  feed: FeedId;
+  listingId: string; // exactly as issued by the MLS
+  status: string;
+  price: number | null;
+  address: string | null;
+  features: Record<string, string | number | boolean>;
+  images: { url: string; alt: string }[];
+  listingOffice: string;
+  sourceUpdatedAt: string;
+  fetchedAt: string;
+};
+
+export type SearchResult = { listings: Listing[]; nextCursor: string | null; attribution: Attribution };
+
+export interface IdxAdapter {
+  readonly feed: FeedId;
+  search(filters: Record<string, string | number>, cursor?: string): Promise<SearchResult>;
+  getListing(listingId: string): Promise<Listing | null>;
+  getAttribution(): Promise<Attribution>;
+  health(): Promise<{ ok: boolean; lastRefreshed: string | null }>;
+}

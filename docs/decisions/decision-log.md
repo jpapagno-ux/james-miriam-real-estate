@@ -1,0 +1,45 @@
+# Decision log — JPMP-WEB-001
+
+One row per decision. Decisions change only by pull request.
+
+## Decided
+
+| ID | Date | Decision | Decided by | Source |
+| --- | --- | --- | --- | --- |
+| R-01 | 2026-12-08 | Master Charter v1.1 amends v1.0. Anything v1.1 is silent on stays in force from v1.0. | James | Accepted reconciliation |
+| R-02 | 2026-12-08 | The Islanders Home lives at `/islanders-home/`; the navigation label is "Island Living". | James | Accepted reconciliation |
+| R-03 | 2026-12-08 | One canonical page per place under `/places/`. City search is a filter preset, not a second indexed page. | James | Accepted reconciliation |
+| R-04 | 2026-12-08 | Listing URLs sit under each feed's own tree (`/properties/south-florida/…`, `/properties/florida-keys/…`). | James | Accepted reconciliation |
+| R-05 | 2026-12-08 | The v1.0 market list stands: five South Florida, six Florida Keys, four barrier-island communities. Guides are added without removing communities. | James | Accepted reconciliation |
+| R-06 | 2026-12-08 | Case studies live at `/case-studies/`. | James | Accepted reconciliation |
+| R-07 | 2026-12-08 | Home valuation lives at `/sell/home-valuation/`. | James | Accepted reconciliation |
+| R-08 | 2026-12-08 | Five legal pages: privacy, terms, accessibility, fair housing, MLS disclosures. | James | Accepted reconciliation |
+| R-09 | 2026-12-08 | The Perspective agent retrieves from published Sanity content. Airtable records approvals and research only. | James | Accepted reconciliation |
+| R-10 | 2026-12-08 | One decision log, in this repository. | James | Accepted reconciliation |
+| R-11 | 2026-12-08 | Repository and Vercel project name `james-miriam-real-estate`; Cloudinary namespace `jpmp-real-estate/`. | James | Accepted reconciliation |
+| R-12 | 2026-12-08 | Session numbering follows the baseline roadmap (00B, 01A … 09A). | James | Accepted reconciliation |
+| D-03a | 2026-12-08 | Brown Harris Stevens is a go for the site, as stated by James. Written BHS brand and advertising standards are still to be filed. | James | Chat |
+| D-06a | 2026-12-08 | Barrier-island live feeds come later. Until then a small curated set of properties is entered manually (Airtable and Cloudinary), limited to properties the team is permitted to advertise. | James | Chat |
+| D-19 | 2026-12-08 | Build order: foundation (01A) and calculators (06B) first. Code in a new private GitHub repository; no Vercel project yet. | James | Chat |
+
+## Open
+
+| ID | Decision needed | Owner | Needed by |
+| --- | --- | --- | --- |
+| D-01 | Supply the approved design references (brand boards, homepage, property viewing, island lifestyle) | James | 00B |
+| D-02 | Design direction: charter palette versus the approved Islanders Home system; type families. Bronze `#A17B46` fails AA contrast for normal text. | James | 00B |
+| D-03 | Written BHS brand, lockup, disclaimer and team-naming standards; exact licensed brokerage name | James with BHS | 02A |
+| D-04 | South Florida: which MLS or MLSs, delivery platform, direct feed or vendor | James with BHS | 03A |
+| D-05 | Florida Keys: BHS participation, delivery platform, direct feed or vendor | James with BHS | 03B |
+| D-06 | Curated barrier-island properties: the permission record required for each (own listing, BHS listing, or written consent of the listing broker) | James with BHS | Before the first curated property |
+| D-07 | Spanish: full pages or a service note | James & Miriam | 02A |
+| D-08 | Base44 capability validation, or the in-app fallback | James | 06A |
+| D-09 | Lead destination and who responds | James & Miriam | 02A |
+| D-10 | Domain | James | 01A close |
+| D-11 | Image sources and whether existing stock licences cover this site | James | 02A |
+| D-12 | Vercel team and Sanity project ownership | James | 01B |
+| D-14 | Trademark status of the four ™ marks; whether the agent keeps the name Perspective | James | 02A |
+| D-15 | Which case studies can be published, with evidence and consent | James & Miriam | 05A |
+| D-16 | How lending experience is described for James and Miriam under BHS rules | James with BHS | 02A |
+| D-17 | Relationship to jamespapagno.com, Miriam Papagno Market Central and the Islanders-Home repository | James & Miriam | 02A |
+| D-20 | Verify published contact details in `lib/site.ts`; add Miriam's | James & Miriam | 02A |

@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { site } from "@/lib/site";
+
+const indexable = process.env.SITE_INDEXABLE === "true";
+
+export const metadata: Metadata = {
+  title: {
+    default: `${site.team} | ${site.descriptor} | ${site.brokerage}`,
+    template: `%s | ${site.team} | ${site.brokerage}`,
+  },
+  description:
+    "Real estate and lifestyle advisory for South Florida, the Florida Keys and Florida’s barrier islands, from advisors who have worked on more than one side of the table.",
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
