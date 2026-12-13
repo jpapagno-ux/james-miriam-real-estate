@@ -47,3 +47,33 @@ export type Homepage = {
   perspectives: { eyebrow: string; heading: string; body: string[]; columns: Column[]; cta: Cta; newsletter: string; previewNote: string; media: MediaBrief };
   consultation: { heading: string; body: string[]; subheading: string; names: string; brokerage: string; language: string; cta: Cta };
 };
+
+// Advisory pages (Buy, Sell, Our Story). One Sanity "advisoryPage" document each.
+export type Faq = { _key: string; question: string; answer: string };
+export type AdvisoryBuy = {
+  _id: "advisory-buy";
+  _type: "advisoryPage";
+  slug: "buy";
+  canonicalPath: "/buy/";
+  publicationState: PublicationState;
+  copySource: string;
+  reviewedAt: string | null;
+  hero: { heading: string; body: string[]; ctas: Cta[]; media: MediaBrief };
+  perspective: {
+    _key: "perspective";
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    // Keyed by the shared discipline id in content/perspective360.json. Labels and the core
+    // buyer line come from that shared record and are never repeated here.
+    elaborations: Record<string, string>;
+  };
+  propertyTypes: { _key: "property-types"; heading: string; intro: string; items: { _key: string; title: string; summary: string }[]; cta: Cta; media: MediaBrief };
+  capital: { _key: "capital"; heading: string; body: string[]; tools: Cta[]; media: MediaBrief };
+  process: { _key: "process"; heading: string; steps: { _key: string; title: string; summary: string }[]; note: string };
+  geography: { _key: "geography"; eyebrow: string; heading: string; body: string[]; regions: RegionGateway[]; closing: string[]; more: Cta };
+  nextMove: { _key: "next-move"; heading: string; body: string[]; cta: Cta };
+  closerLook: { _key: "closer-look"; heading: string; items: { _key: string; title: string; summary: string }[]; previewNote: string };
+  faqs: { _key: "faqs"; heading: string; items: Faq[] };
+  consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta };
+};

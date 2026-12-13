@@ -1,0 +1,326 @@
+/* Advisory pages (Buy; Sell and Our Story later). Layout only. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Breadcrumb in the hero */
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 10px;
+  opacity: 0.7;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 02 — Discipline explorer */
+.explorer-tabs {
+  display: none;
+  border: 0;
+  margin: clamp(32px, 5vw, 56px) 0 0;
+  padding: 0;
+}
+.explorer-list {
+  list-style: none;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.explorer-list li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.explorer-list h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  margin: 6px 0 10px;
+}
+.explorer-list p {
+  margin: 0 0 8px;
+  max-width: var(--measure);
+}
+.explorer-core {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.35;
+}
+@media (min-width: 1024px) {
+  .explorer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .explorer-tabs label {
+    position: relative;
+    cursor: pointer;
+  }
+  .explorer-tabs input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .explorer-tabs span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 22px;
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    border-bottom: 3px solid transparent;
+  }
+  .explorer-tabs input:checked + span {
+    border-bottom-color: var(--navy);
+    font-weight: 500;
+  }
+  .explorer-tabs input:focus-visible + span {
+    outline: 3px solid var(--navy);
+    outline-offset: -3px;
+  }
+  .explorer-list {
+    border-top: 0;
+    margin-top: 0;
+  }
+  .explorer-list li {
+    padding: 40px 0 8px;
+    border-bottom: 0;
+    min-height: 220px;
+  }
+  /* One discipline at a time. Without :has() support every discipline stays visible. */
+  .explorer:has(input[value="real-estate"]:checked) li:not([data-discipline="real-estate"]),
+  .explorer:has(input[value="capital"]:checked) li:not([data-discipline="capital"]),
+  .explorer:has(input[value="construction"]:checked) li:not([data-discipline="construction"]),
+  .explorer:has(input[value="development"]:checked) li:not([data-discipline="development"]),
+  .explorer:has(input[value="asset-strategy"]:checked) li:not([data-discipline="asset-strategy"]),
+  .explorer:has(input[value="lifestyle"]:checked) li:not([data-discipline="lifestyle"]) {
+    display: none;
+  }
+}
+
+/* 03 — Property types */
+.types {
+  background: var(--paper);
+}
+.types-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+}
+.types-media .slot {
+  aspect-ratio: 4 / 5;
+}
+.types-list {
+  margin: 28px 0 32px;
+  border-top: 1px solid var(--rule);
+}
+.types-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 6px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.types-list dt {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.types-list dd {
+  margin: 0;
+}
+
+/* 04 — Through the Eyes of Capital */
+.capital {
+  background: var(--navy);
+  color: var(--ivory);
+  padding: var(--section) 0;
+}
+.capital-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+}
+.capital p {
+  max-width: 56ch;
+}
+.capital-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-light);
+}
+.capital-tools a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--rule-light);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  text-decoration: none;
+}
+.capital-tools a:hover span:first-child {
+  text-decoration: underline;
+}
+
+/* 05 — Process */
+.process-steps {
+  list-style: none;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--navy);
+}
+.process-steps li {
+  padding: 24px 24px 0 0;
+}
+.process-num {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  font-size: var(--text-sm);
+}
+.process-steps h3 {
+  font-size: 1.7rem;
+  margin: 14px 0 8px;
+}
+.process-steps p {
+  margin: 0;
+  font-size: 1rem;
+}
+.process-note {
+  margin: 32px 0 0;
+  font-size: var(--text-sm);
+  color: var(--espresso);
+}
+
+/* 07 — Next Move band */
+.band {
+  background: var(--sand);
+}
+.band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 6vw, 96px);
+}
+.band p {
+  max-width: var(--measure);
+}
+
+/* 08 — Picks and films */
+.closer-band-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 24px;
+}
+.closer-band-grid h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  margin: 0 0 8px;
+}
+.closer-band-grid p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+/* 09 — FAQs */
+.faqs {
+  background: var(--paper);
+}
+.faqs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(28px, 6vw, 96px);
+  margin-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.faq {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.faq h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+.faq p {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .process-steps {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+    border-left: 2px solid var(--navy);
+    margin-left: 17px;
+  }
+  .process-steps li {
+    position: relative;
+    padding: 0 0 28px 36px;
+  }
+  .process-num {
+    position: absolute;
+    left: -19px;
+    top: 0;
+    background: var(--ivory);
+  }
+  .process-steps h3 {
+    margin-top: 0;
+  }
+  .types-grid,
+  .capital-grid,
+  .band-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .types-media .slot {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 767px) {
+  .types-list > div,
+  .closer-band-grid,
+  .faqs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.explorer-head h2 {
+  max-width: 20ch;
+}
+.explorer-head .lede {
+  max-width: var(--measure);
+}

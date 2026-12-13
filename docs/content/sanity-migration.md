@@ -10,6 +10,8 @@ local content with stable identifiers and a documented migration.
 | --- | --- | --- |
 | Homepage copy, eight chapters | `content/home.ts` | `homepage` document |
 | Six disciplines | `content/perspective360.json` | `discipline` documents |
+| Why Buy With Us copy (in review) | `content/buy.ts` | `advisoryPage` document `advisory-buy` |
+| Buyer page metadata | `content/seo/buy.json` | `advisory-buy.seo` |
 | Homepage metadata | `content/seo/home.json` | `homepage.seo` |
 | Navigation | `content/navigation.ts` | `navigation` document |
 | Places and island names | `lib/places.ts` | `communityGuide` documents |
@@ -44,3 +46,12 @@ Every document carries `publicationState` (draft, in review, approved, published
    `content/navigation.ts`, `content/perspective360.json` and `content/seo/home.json`, so there
    is no competing source.
 6. Turn on draft preview and the approval workflow before anyone edits published content.
+
+## CS-02 addition
+
+`advisoryPage` now carries the CS-02 content contract: `canonicalPath`, `hero`,
+`disciplineElaborations` (a reference to a shared discipline plus page-specific wording),
+ordered `sections` with a stable key and a typed variant, `authors`, `sources` and `reviewedAt`.
+`content/buy.ts` is a temporary local fallback with the stable ID `advisory-buy`. It is deleted
+when the Sanity document exists. Draft preview, signed revalidation and a published-only public
+query are not built, because there is no Sanity project to build them against.

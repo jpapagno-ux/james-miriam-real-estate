@@ -90,3 +90,17 @@ Authorized by Addendum H. Governing: Addenda E, F, G, H, I.
 | CS1-08 | Base44 homepage context and geographic taxonomy prepared in the existing app. Not published. | `src/lib/site-context.js`, app `6b1d8a5b05c2cf8cbbb4321a`. |
 
 Open: D-31 canonical URLs have no production origin (`productionOrigin` is null). D-32 verified geographic identifiers for Place structured data. D-33 the Base44 app's property records hold a temporary preview URL, which Addendum E forbids in a production contract. D-34 mobile layout shift rose from 0.000 to 0.063 because the hero now holds more text; fixing it needs font metric overrides.
+
+## CS-02 (13 December 2026)
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS2-01 | James instructed "merge #1 and #5", taken as acceptance of CS-01. Both were merged. | #1 went to `main`. #5 went to its base branch, not `main`: pull requests #2, #3 and #4 are still open, so `main` holds the foundation only. |
+| CS2-02 | `/buy/` built from BUY-PAGE.md, which is marked "proposed copy for approval". | Recorded as `inReview`. Not edited. |
+| CS2-03 | The six disciplines are imported from the shared record. The buyer page adds only its own elaborations. | A test fails if the shared wording is copied into `content/buy.ts`. |
+| CS2-04 | The disciplines use a CSS-only selector on wide screens and are all stacked on phones. | No JavaScript. All text is always in the page. |
+| CS2-05 | Picks and Walk With Us show text and a private-preview note. Their two links are hidden. | The destinations do not exist and nothing has been approved. |
+| CS2-06 | "Ask the J&M Property Advisor" is not shown on `/buy/`. | The copy allows it only when the integration is verified. Buyer mode is prepared, not connected. |
+| CS2-07 | Structured data on `/buy/` is WebPage and BreadcrumbList. No FAQ markup. | Per SEO-AEO.json. |
+
+Open: D-35 approval of the CS-02 copy. D-36 the buyer representation and compensation answer needs Brown Harris Stevens review. D-37 merge order for #2, #3, #4 and this work to reach `main`.

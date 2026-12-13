@@ -61,3 +61,11 @@ Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed
 | Navigation | Island Living, Perspectives | Moved out of the top bar. Islanders Home leads the Places menu. Perspectives, Tools of the Trade and Case Studies are in the mobile menu and footer. |
 | Not created | `/properties/picks/`, `/perspectives/walk-with-us/`, `/perspectives/eyes-of-capital/`, `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Later sessions. Nothing links to them. |
 | Open | `/case-studies/` | Sitemap V2.0 places it at `/perspectives/case-studies/`. Left where it is until a redirect is approved. |
+
+## CS-02 route-change register (13 December 2026)
+
+| Change | Route | Notes |
+| --- | --- | --- |
+| Rebuilt | `/buy/` | Holding page replaced by the buyer advisory page, from `content/buy.ts`. |
+| None | every other route | No route added, moved or removed. |
+| Not linked | `/properties/picks/`, `/perspectives/walk-with-us/` | Named in the copy as destinations. They do not exist, so no link is shown. |

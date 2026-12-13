@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "route": "/buy/",
+  "title": "Buy a Home in South Florida & the Keys | James & Miriam Papagno",
+  "description": "Buyer representation for luxury and waterfront homes in South Florida, the Florida Keys, Sanibel, Captiva, North Captiva and Useppa Island.",
+  "h1": "See Beyond the Property.",
+  "canonicalPath": "/buy/",
+  "productionOrigin": null,
+  "previewRobots": {
+    "index": false,
+    "follow": false
+  },
+  "searchIntent": [
+    "South Florida luxury home buyer representation",
+    "Miami waterfront home buying",
+    "Pinecrest estate homes",
+    "Fort Lauderdale waterfront homes",
+    "Florida Keys home buying",
+    "Sanibel Island real estate buyers",
+    "Captiva Island luxury homes",
+    "North Captiva Island home buying",
+    "Useppa Island home ownership",
+    "Florida condo due diligence",
+    "Florida waterfront home ownership costs"
+  ],
+  "structuredDataPolicy": "WebPage and BreadcrumbList where visible; reference verified Person and brokerage Organization entities. No invented office, ratings or FAQ rich-result promise.",
+  "aeoSource": "BUY-PAGE.md section 09; verify property-specific and regulatory facts before publication",
+  "openGraph": {
+    "type": "website",
+    "image": null
+  }
+}
