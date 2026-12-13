@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { pendingSections, site } from "@/lib/site";
+import { Holding } from "@/components/Holding";
+import { pendingSections } from "@/lib/site";
 
-// Holding pages for routes that are in the registry but not yet built.
-// Each is replaced by its own route folder in the session that builds it.
+// Holding pages for top-level routes that are in the registry but not yet built.
+// Each is replaced by its own route folder in the stage that builds it.
 
 type Params = { section: string };
 
@@ -24,26 +24,5 @@ export default async function PendingSection({ params }: { params: Promise<Param
   const { section } = await params;
   const s = pendingSections[section];
   if (!s) notFound();
-  return (
-    <section className="section">
-      <div className="wrap">
-        <p className="eyebrow">In development</p>
-        <h1>{s.title}</h1>
-        <p className="lede">{s.summary}</p>
-        <p className="notice">
-          This page is being built. To speak with James &amp; Miriam now, call{" "}
-          <a href={site.contact.phoneHref}>{site.contact.phone}</a> or email{" "}
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
-        </p>
-        <div className="actions">
-          <Link href="/tools/" className="button">
-            Tools of the Trade™
-          </Link>
-          <Link href="/" className="button ghost">
-            Home
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
+  return <Holding title={s.title} summary={s.summary} />;
 }

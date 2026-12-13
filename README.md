@@ -4,9 +4,9 @@ Website for James & Miriam Papagno at Brown Harris Stevens. Governed by the Mast
 
 ## Status
 
-Session 01A (foundation) and 06B (Tools of the Trade™) are built and awaiting a GO, REVISE or NO-GO decision. See `docs/sessions/SESSION-01A-06B-QA.md`.
+Session 01A (foundation) and 06B (Tools of the Trade™) are built; see `docs/sessions/SESSION-01A-06B-QA.md`. Addendum C stages A to C (design tokens, motion system, navigation, homepage) are built and awaiting a GO, REVISE or NO-GO decision; see `docs/sessions/STAGE-A-C-QA.md` and `docs/design/design-system.md`.
 
-Nothing is deployed. The site sends `noindex` on every response and blocks all crawling until `SITE_INDEXABLE=true` is set in production, which happens only on explicit launch approval.
+Deployments go to a Vercel project that requires sign-in. Nothing is public. The site sends `noindex` on every response and blocks all crawling until `SITE_INDEXABLE=true` is set in production, which happens only on explicit launch approval.
 
 ## Run it
 

@@ -8,7 +8,7 @@ The whole site is noindex until launch is approved. The Index column is the rule
 
 | Route | Template | Index | Status | Session |
 | --- | --- | --- | --- | --- |
-| `/` | Home | Yes | Built (foundation version) | 01A; full page 02A |
+| `/` | Home | Yes | **Built**: Addendum C homepage, sections 01 to 09 | Stage C |
 | `/buy/` | Advisory hub | Yes | Holding | 02B |
 | `/buy/[topic]/` | Advisory page | Yes | Planned | 02B |
 | `/sell/` | Advisory hub | Yes | Holding | 02B |
@@ -16,15 +16,15 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
 | `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
 | `/properties/` | Properties gateway | Yes | Holding | 03A |
-| `/properties/south-florida/` | Property search | Base URL only | Planned | 03A |
+| `/properties/south-florida/` | Property search | Base URL only | Holding | 03A |
 | `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03A |
-| `/properties/florida-keys/` | Property search | Base URL only | Planned | 03B |
+| `/properties/florida-keys/` | Property search | Base URL only | Holding | 03B |
 | `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules | Planned | 03B |
 | `/properties/barrier-islands/` | Curated properties, then feed | To set | Reserved until permission records exist (D-06) | Later |
 | Search URLs with filter, sort or page parameters | Property search | No | Planned | 03A, 03B |
 | `/places/` | Places hub | Yes | Holding | 04A |
-| `/places/south-florida/`, `/places/florida-keys/`, `/places/barrier-islands/` | Region hub | Yes | Planned | 04A |
-| `/places/[region]/[community]/` (15 communities) | Community | Yes | Planned | 04A |
+| `/places/south-florida/`, `/places/florida-keys/`, `/places/barrier-islands/` | Region hub | Yes | Holding | 04A |
+| `/places/[region]/[community]/` (15 communities) | Community | Yes | Holding | 04A |
 | `/islanders-home/` | Islanders Home hub | Yes | Holding | 04B |
 | `/islanders-home/[guide]/` | Island guide | Yes | Planned | 04B |
 | `/our-story/` | Our Story | Yes | Holding | 02A |
