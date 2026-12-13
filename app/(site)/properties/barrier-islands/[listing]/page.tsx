@@ -4,7 +4,7 @@ import { PropertyDetail } from "@/components/Property";
 import { findByParam, listingParam } from "@/lib/idx/shared/types";
 import { exampleAttribution, exampleListings } from "@/lib/curated/barrier-islands/examples";
 
-// Barrier Islands properties. There is no listing feed for these islands: properties are
+// Florida Gulf Coast Islands properties. There is no listing feed for these islands: properties are
 // entered by hand with a recorded permission. This file imports only the curated source.
 
 type Params = { listing: string };

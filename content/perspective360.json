@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "heading": "The 360° Perspective",
+  "disciplines": [
+    {
+      "id": "real-estate",
+      "label": "Real Estate",
+      "buyer": "Evaluate the property, comparable sales, market position and negotiation opportunities.",
+      "seller": "Position the home, identify its competitive advantages and negotiate the transaction."
+    },
+    {
+      "id": "capital",
+      "label": "Capital",
+      "buyer": "Understand financing structures, ownership costs and the financial implications of a purchase.",
+      "seller": "Understand buyer financing, offer strength, contingencies and potential net proceeds."
+    },
+    {
+      "id": "construction",
+      "label": "Construction",
+      "buyer": "Recognize renovation possibilities, condition questions and construction considerations.",
+      "seller": "Determine which improvements deserve consideration before going to market."
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "buyer": "Explore feasibility, land opportunities and new construction.",
+      "seller": "Communicate redevelopment potential and identify relevant buyer opportunities."
+    },
+    {
+      "id": "asset-strategy",
+      "label": "Asset Strategy",
+      "buyer": "Consider ownership objectives, carrying costs and long-term marketability.",
+      "seller": "Evaluate timing, disposition alternatives and the owner’s objectives."
+    },
+    {
+      "id": "lifestyle",
+      "label": "Lifestyle",
+      "buyer": "Find a property and location that fit how you want to live.",
+      "seller": "Understand the property’s lifestyle appeal and communicate its relevant features."
+    }
+  ]
+}

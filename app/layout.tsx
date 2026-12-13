@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.team} | ${site.brokerage}`,
   },
   description:
-    "Real estate and lifestyle advisory for South Florida, the Florida Keys and Florida’s barrier islands, from advisors who have worked on more than one side of the table.",
+    "James & Miriam Papagno, Brown Harris Stevens. Real estate in South Florida, the Florida Keys, Sanibel, Captiva, North Captiva and Useppa Island.",
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 

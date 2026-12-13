@@ -3,33 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { letsTalk, site } from "@/lib/site";
+import { navigation } from "@/content/navigation";
+import { letsTalk, secondaryNav, site } from "@/lib/site";
 import { communitiesIn, regions } from "@/lib/places";
 import { Slot } from "./Slot";
 
-type MenuKey = "properties" | "places" | "island";
+type MenuKey = "properties" | "places";
 
-const simpleBefore = [
-  { label: "Buy", href: "/buy/" },
-  { label: "Sell", href: "/sell/" },
-];
-const simpleAfter = [
-  { label: "Our Story", href: "/our-story/" },
-  { label: "Perspectives", href: "/perspectives/" },
-];
-
-const islandLinks = [
-  { label: "The Florida Keys", href: "/places/florida-keys/" },
-  { label: "Sanibel", href: "/places/barrier-islands/sanibel/" },
-  { label: "Captiva", href: "/places/barrier-islands/captiva/" },
-  { label: "North Captiva", href: "/places/barrier-islands/north-captiva/" },
-  { label: "Useppa Island", href: "/places/barrier-islands/useppa-island/" },
-];
+// Primary navigation, Sitemap V2.0 (Addendum G): Buy, Sell, Next Move, Properties, Places, Our Story.
+// Properties and Places open panels; the rest are plain links. Labels come from content/navigation.ts.
+const menuKeys: MenuKey[] = ["properties", "places"];
+const isMenu = (key: string): key is MenuKey => (menuKeys as string[]).includes(key);
 
 const menuLabels: Record<MenuKey, string> = {
   properties: "Properties",
   places: "Places",
-  island: "Island Living",
 };
 
 function PropertiesPanel() {
@@ -39,17 +27,17 @@ function PropertiesPanel() {
         <Slot tone="navy" brief="South Florida waterfront skyline" quiet />
         <span className="mega-kicker">Independent search</span>
         <span className="mega-title">South Florida</span>
-        <span className="mega-sub">Miami · South Miami · Pinecrest · Fort Lauderdale</span>
+        <span className="mega-sub">Miami · South Miami · Pinecrest · Fort Lauderdale and its Isles and Waterways</span>
       </Link>
       <Link href="/properties/florida-keys/" className="mega-feature">
         <Slot tone="sand" brief="Florida Keys shoreline" quiet />
         <span className="mega-kicker">Independent search</span>
         <span className="mega-title">The Florida Keys</span>
-        <span className="mega-sub">Key Largo · Islamorada · Marathon · Lower Keys · Key West</span>
+        <span className="mega-sub">Key Largo · Islamorada · Marathon · Summerland Key · Lower Keys · Key West</span>
       </Link>
       <p className="mega-note">
-        Two separate property searches, each with its own listing source. Barrier-island homes are chosen by hand:{" "}
-        <Link href="/properties/barrier-islands/">Barrier Islands properties</Link>.{" "}
+        Two separate property searches, each with its own listing source. Homes on Sanibel, Captiva, North Captiva and
+        Useppa Island are chosen by hand: <Link href="/properties/barrier-islands/">Gulf Coast Islands properties</Link>.{" "}
         <Link href="/properties/">About our property search</Link>
       </p>
     </div>
@@ -57,15 +45,17 @@ function PropertiesPanel() {
 }
 
 function PlacesPanel() {
+  const feature = navigation.islandersFeature;
   return (
-    <div className="mega-grid mega-three">
+    <div className="mega-grid mega-places">
+      <Link href={feature.href} className="mega-feature">
+        <Slot tone="espresso" brief="Island shoreline from the water" quiet />
+        <span className="mega-kicker">{feature.kicker}</span>
+        <span className="mega-title">{feature.title}</span>
+        <span className="mega-sub">{feature.summary}</span>
+      </Link>
       {regions.map((r) => (
         <div key={r.slug} className="mega-col">
-          <Slot
-            tone={r.slug === "south-florida" ? "navy" : r.slug === "florida-keys" ? "sand" : "espresso"}
-            brief={`${r.name} photography`}
-            quiet
-          />
           <Link href={`/places/${r.slug}/`} className="mega-title">
             {r.name}
           </Link>
@@ -80,42 +70,8 @@ function PlacesPanel() {
         </div>
       ))}
       <p className="mega-note">
-        <Link href="/places/">All places</Link>
+        <Link href="/places/">All places</Link> · <Link href="/tools/island-ownership-cost/">Island ownership cost</Link>
       </p>
-    </div>
-  );
-}
-
-function IslandPanel() {
-  return (
-    <div className="mega-grid mega-island">
-      <Link href="/islanders-home/" className="mega-feature">
-        <Slot tone="espresso" brief="Island shoreline from the water" quiet />
-        <span className="mega-kicker">The Islanders Home™</span>
-        <span className="mega-title">A different rhythm.</span>
-        <span className="mega-sub">Island living first. Properties after.</span>
-      </Link>
-      <div className="mega-col">
-        <p className="mega-kicker">The islands</p>
-        <ul>
-          {islandLinks.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="mega-col">
-        <p className="mega-kicker">Ownership</p>
-        <ul>
-          <li>
-            <Link href="/tools/island-ownership-cost/">Island ownership cost</Link>
-          </li>
-          <li>
-            <Link href="/islanders-home/">Island living guides</Link>
-          </li>
-        </ul>
-      </div>
     </div>
   );
 }
@@ -123,7 +79,6 @@ function IslandPanel() {
 const panels: Record<MenuKey, () => React.ReactNode> = {
   properties: PropertiesPanel,
   places: PlacesPanel,
-  island: IslandPanel,
 };
 
 export function Header() {
@@ -200,43 +155,42 @@ export function Header() {
 
         <nav aria-label="Primary" className="primary-nav">
           <ul className="nav">
-            {simpleBefore.map((item) => (
-              <li key={item.href} onMouseEnter={() => setOpen(null)}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-            {(Object.keys(menuLabels) as MenuKey[]).map((key) => (
-              <li
-                key={key}
-                onMouseEnter={() => {
-                  cancelClose();
-                  setOpen(key);
-                }}
-              >
-                <button
-                  type="button"
-                  ref={(el) => {
-                    buttons.current[key] = el;
+            {navigation.primary.map((item) => {
+              const key = item._key;
+              if (!isMenu(key))
+                return (
+                  <li key={key} onMouseEnter={() => setOpen(null)}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                );
+              return (
+                <li
+                  key={key}
+                  onMouseEnter={() => {
+                    cancelClose();
+                    setOpen(key);
                   }}
-                  aria-expanded={open === key}
-                  aria-controls={`mega-${key}`}
-                  onClick={() => setOpen(open === key ? null : key)}
                 >
-                  {menuLabels[key]}
-                  <span className="caret" aria-hidden="true" />
-                </button>
-                {/* The panel follows its button in the page, so Tab moves straight into it,
-                    and it stays in the page source so every link is crawlable. */}
-                <div id={`mega-${key}`} className="mega" hidden={open !== key} role="region" aria-label={menuLabels[key]}>
-                  <div className="wrap">{panels[key]()}</div>
-                </div>
-              </li>
-            ))}
-            {simpleAfter.map((item) => (
-              <li key={item.href} onMouseEnter={() => setOpen(null)}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
+                  <button
+                    type="button"
+                    ref={(el) => {
+                      buttons.current[key] = el;
+                    }}
+                    aria-expanded={open === key}
+                    aria-controls={`mega-${key}`}
+                    onClick={() => setOpen(open === key ? null : key)}
+                  >
+                    {menuLabels[key]}
+                    <span className="caret" aria-hidden="true" />
+                  </button>
+                  {/* The panel follows its button in the page, so Tab moves straight into it,
+                      and it stays in the page source so every link is crawlable. */}
+                  <div id={`mega-${key}`} className="mega" hidden={open !== key} role="region" aria-label={menuLabels[key]}>
+                    <div className="wrap">{panels[key]()}</div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -269,65 +223,65 @@ export function Header() {
         </div>
         <nav aria-label="Mobile" className="sheet-nav">
           <ul>
-            {simpleBefore.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-            <li>
-              <details>
-                <summary>Properties</summary>
-                <ul>
-                  <li>
-                    <Link href="/properties/south-florida/">South Florida search</Link>
+            {navigation.primary.map((item) => {
+              if (item._key === "properties")
+                return (
+                  <li key={item._key}>
+                    <details>
+                      <summary>Properties</summary>
+                      <ul>
+                        <li>
+                          <Link href="/properties/south-florida/">South Florida search</Link>
+                        </li>
+                        <li>
+                          <Link href="/properties/florida-keys/">Florida Keys search</Link>
+                        </li>
+                        <li>
+                          <Link href="/properties/barrier-islands/">Gulf Coast Islands properties</Link>
+                        </li>
+                      </ul>
+                    </details>
                   </li>
-                  <li>
-                    <Link href="/properties/florida-keys/">Florida Keys search</Link>
+                );
+              if (item._key === "places")
+                return (
+                  <li key={item._key}>
+                    <details>
+                      <summary>Places</summary>
+                      <ul>
+                        <li>
+                          <Link href={navigation.islandersFeature.href}>{navigation.islandersFeature.kicker}</Link>
+                        </li>
+                        {regions.map((r) => (
+                          <li key={r.slug}>
+                            <Link href={`/places/${r.slug}/`}>{r.name}</Link>
+                          </li>
+                        ))}
+                        {communitiesIn("barrier-islands").map((c) => (
+                          <li key={c.slug}>
+                            <Link href={`/places/${c.region}/${c.slug}/`}>{c.name}</Link>
+                          </li>
+                        ))}
+                        <li>
+                          <Link href="/places/">All places</Link>
+                        </li>
+                      </ul>
+                    </details>
                   </li>
-                  <li>
-                    <Link href="/properties/barrier-islands/">Barrier Islands properties</Link>
-                  </li>
-                </ul>
-              </details>
-            </li>
-            <li>
-              <details>
-                <summary>Places</summary>
-                <ul>
-                  {regions.map((r) => (
-                    <li key={r.slug}>
-                      <Link href={`/places/${r.slug}/`}>{r.name}</Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href="/places/">All places</Link>
-                  </li>
-                </ul>
-              </details>
-            </li>
-            <li>
-              <details>
-                <summary>Island Living</summary>
-                <ul>
-                  <li>
-                    <Link href="/islanders-home/">The Islanders Home™</Link>
-                  </li>
-                  {islandLinks.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href}>{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-            {simpleAfter.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/tools/">Tools of the Trade™</Link>
-            </li>
+                );
+              return (
+                <li key={item._key}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              );
+            })}
+            {secondaryNav
+              .filter((item) => item.href !== navigation.islandersFeature.href)
+              .map((item) => (
+                <li key={item.href} className="sheet-secondary">
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
           </ul>
         </nav>
         <div className="sheet-foot">
