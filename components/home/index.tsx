@@ -37,21 +37,46 @@ function PreviewNote({ children }: { children: React.ReactNode }) {
 }
 
 /* 01 */
-export function EditorialHero({ content, kicker, places }: { content: Homepage["hero"]; kicker: string; places: { label: string; href: string }[] }) {
+type HeroContent = { heading: string; subheading?: string; body: string[]; ctas: Homepage["hero"]["ctas"]; media: Homepage["hero"]["media"] };
+
+export function EditorialHero({
+  content,
+  kicker,
+  places,
+  breadcrumb,
+}: {
+  content: HeroContent;
+  kicker?: string;
+  places?: { label: string; href: string }[];
+  breadcrumb?: { label: string; href?: string }[];
+}) {
   return (
     <section className="hero on-dark" aria-labelledby="hero-title">
       <Slot tone="navy" brief={content.media.brief} className="hero-media" parallax />
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-inner">
-        <p className="eyebrow rise" style={step(0)}>
-          {kicker}
-        </p>
+        {breadcrumb ? (
+          <nav aria-label="Breadcrumb" className="crumbs rise" style={step(0)}>
+            <ol>
+              {breadcrumb.map((b) => (
+                <li key={b.label}>{b.href ? <Link href={b.href}>{b.label}</Link> : <span aria-current="page">{b.label}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+        ) : null}
+        {kicker ? (
+          <p className="eyebrow rise" style={step(0)}>
+            {kicker}
+          </p>
+        ) : null}
         <h1 id="hero-title" className="rise" style={step(1)}>
           {content.heading}
         </h1>
-        <p className="hero-sub rise" style={step(2)}>
-          {content.subheading}
-        </p>
+        {content.subheading ? (
+          <p className="hero-sub rise" style={step(2)}>
+            {content.subheading}
+          </p>
+        ) : null}
         {content.body.map((p) => (
           <p key={p} className="hero-lede rise" style={step(3)}>
             {p}
@@ -65,15 +90,17 @@ export function EditorialHero({ content, kicker, places }: { content: Homepage["
           ))}
         </div>
       </div>
-      <nav className="hero-places" aria-label="Places we work">
-        <ul className="wrap">
-          {places.map((p) => (
-            <li key={p.href}>
-              <Link href={p.href}>{p.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {places ? (
+        <nav className="hero-places" aria-label="Places we work">
+          <ul className="wrap">
+            {places.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href}>{p.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
     </section>
   );
 }
@@ -241,14 +268,18 @@ export function WalkWithUsPreview({ content }: { content: Homepage["closerLook"]
 }
 
 /* 05 */
-export function GeographicGateway({ content }: { content: Homepage["findYourPlace"] }) {
+type GatewayContent = Omit<Homepage["findYourPlace"], "answer"> & { answer?: Homepage["findYourPlace"]["answer"]; more?: { label: string; href: string } };
+
+export function GeographicGateway({ content }: { content: GatewayContent }) {
   return (
     <section className="gateways geo" aria-labelledby="geo-title">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow ruled" data-reveal>
-            {content.eyebrow}
-          </p>
+          {content.eyebrow !== content.heading ? (
+            <p className="eyebrow ruled" data-reveal>
+              {content.eyebrow}
+            </p>
+          ) : null}
           <h2 id="geo-title" data-reveal>
             {content.heading}
           </h2>
@@ -278,7 +309,12 @@ export function GeographicGateway({ content }: { content: Homepage["findYourPlac
         </div>
         <div className="geo-close">
           <Paragraphs body={content.closing} />
-          <DirectAnswer item={content.answer} />
+          {content.answer ? <DirectAnswer item={content.answer} /> : null}
+          {content.more ? (
+            <Link href={content.more.href} className="arrow-link" data-reveal>
+              {content.more.label}
+            </Link>
+          ) : null}
         </div>
       </div>
     </section>
@@ -345,7 +381,9 @@ export function PerspectivesPreview({ content }: { content: Homepage["perspectiv
 }
 
 /* 08 */
-export function PersonalConsultation({ content }: { content: Homepage["consultation"] }) {
+type ConsultationContent = Omit<Homepage["consultation"], "subheading"> & { subheading?: string };
+
+export function PersonalConsultation({ content }: { content: ConsultationContent }) {
   return (
     <section className="closing on-dark" aria-labelledby="closing-title">
       <div className="wrap closing-grid">
@@ -354,9 +392,11 @@ export function PersonalConsultation({ content }: { content: Homepage["consultat
             {content.heading}
           </h2>
           <Paragraphs body={content.body} />
-          <h3 className="closing-sub" data-reveal>
-            {content.subheading}
-          </h3>
+          {content.subheading ? (
+            <h3 className="closing-sub" data-reveal>
+              {content.subheading}
+            </h3>
+          ) : null}
           <p className="closing-names" data-reveal>
             {content.names}
             <br />

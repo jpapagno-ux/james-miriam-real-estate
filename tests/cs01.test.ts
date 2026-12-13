@@ -20,7 +20,7 @@ const routeExists = (href: string) => {
   if (parts.length === 1) return parts[0]! in pendingSections || existsSync(path.join(root, "app/(site)", parts[0]!));
   if (parts[0] === "places") return parts.length === 2 ? regions.some((r) => r.slug === parts[1]) : communities.some((c) => c.region === parts[1] && c.slug === parts[2]);
   if (parts[0] === "properties") return existsSync(path.join(root, "app/(site)/properties", parts[1]!));
-  if (parts[0] === "tools") return true;
+  if (parts[0] === "tools") return parts.length === 1 || existsSync(path.join(root, "lib/calculators")) ;
   return false;
 };
 
