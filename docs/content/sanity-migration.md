@@ -1,0 +1,46 @@
+# Sanity: status, content ownership and migration
+
+Status on 13 December 2026: **not connected.** No Sanity project, dataset or API token exists,
+and the `sanity` package is not installed. Addendum H, section 5 covers this case: structured
+local content with stable identifiers and a documented migration.
+
+## Who owns what
+
+| Content | Owner today | Owner after Sanity is connected |
+| --- | --- | --- |
+| Homepage copy, eight chapters | `content/home.ts` | `homepage` document |
+| Six disciplines | `content/perspective360.json` | `discipline` documents |
+| Homepage metadata | `content/seo/home.json` | `homepage.seo` |
+| Navigation | `content/navigation.ts` | `navigation` document |
+| Places and island names | `lib/places.ts` | `communityGuide` documents |
+| Names, brokerage, contact | `lib/site.ts` | `siteSettings` document |
+| Property picks, walkthroughs | none yet | `propertyPick`, `propertyWalkthrough` |
+| Listing price and status | each area's listing source | unchanged: never copied into Sanity |
+| Curated property research | Airtable | unchanged |
+| Photographs and films | Cloudinary | unchanged, referenced by `mediaReference` |
+
+There is one editorial source per item. No React component holds editorial copy.
+
+## Schema foundation
+
+`sanity/schemaTypes.ts` defines seventeen types as plain Sanity schema objects:
+`siteSettings`, `navigation`, `homepage`, `advisoryPage`, `discipline`, `teamMember`,
+`lifeTransition`, `communityGuide`, `propertyPick`, `propertyWalkthrough`, `article`,
+`caseStudy`, `faq`, `mediaReference`, `callToAction`, `seoMetadata`, `emailEdition`.
+
+Every document carries `publicationState` (draft, in review, approved, published),
+`approvedBy`, `lastReviewed` and `aiKnowledgeEligible`.
+
+## Migration steps
+
+1. James creates the Sanity project and a `production` dataset, and adds a read token to Vercel
+   as `SANITY_API_READ_TOKEN` with `SANITY_PROJECT_ID` and `SANITY_DATASET`.
+2. Install `sanity` and `next-sanity`, and mount the Studio with `sanity/schemaTypes.ts`.
+3. Import each local record as a document, keeping its `_id` (`homepage`, `navigation`) and each
+   array item's `_key`.
+4. Replace the imports in `app/(site)/page.tsx` with a typed query that returns the same shape
+   as `content/types.ts`. Components do not change.
+5. Compare the rendered homepage before and after. Then delete `content/home.ts`,
+   `content/navigation.ts`, `content/perspective360.json` and `content/seo/home.json`, so there
+   is no competing source.
+6. Turn on draft preview and the approval workflow before anyone edits published content.

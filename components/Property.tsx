@@ -91,7 +91,7 @@ export function PropertyDetail({ listing, attribution }: { listing: Listing; att
   const area = areas[listing.feed];
   const hero = listing.images[0];
   const slots = hero ? briefs.slice(1, 5) : briefs.slice(0, 5);
-  const isKeys = listing.feed !== "south-florida"; // island ownership applies to the Keys and the barrier islands
+  const isKeys = listing.feed !== "south-florida"; // island ownership applies to the Keys and the Gulf Coast islands
   const costTool = isKeys ? "/tools/island-ownership-cost/" : "/tools/home-ownership-cost/";
 
   return (

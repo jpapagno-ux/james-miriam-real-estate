@@ -73,3 +73,20 @@ Open: D-25 map-tile provider and key. D-26 verified facts for the six examples (
 | E-07 | The property chat is named **J&M Property Advisor** and runs on a Base44 app of the same name (app ID `6b1d8a5b05c2cf8cbbb4321a`). | Phase 1: answers from one property's recorded facts, uses this site's ownership calculator output, and files showing requests in Base44. The site reaches it through `/api/advisor/` using `ADVISOR_URL`. Not connected until the Base44 app is published and that variable is set. |
 
 Open: D-28 publish the Base44 app and set `ADVISOR_URL` in Vercel. D-29 the advisor's two endpoints are open to anyone who has their address; add a shared secret or rate limit before public launch. D-30 the advisor holds its own copy of the six properties' facts, to be replaced by published content.
+
+## CS-01 (13 December 2026)
+
+Authorized by Addendum H. Governing: Addenda E, F, G, H, I.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS1-01 | Homepage rebuilt as eight chapters from the approved copy (Document 2, Addendum I revision). | Copy lives in `content/`, not in components. |
+| CS1-02 | Primary navigation follows Sitemap V2.0. | Buy, Sell, Next Move, Properties, Places, Our Story. |
+| CS1-03 | "Florida Gulf Coast Islands" replaces "Barrier Islands" everywhere a visitor reads it. | The `barrier-islands` URL segment and internal id are kept. A test fails if the old label returns. |
+| CS1-04 | Island names are Sanibel Island, Captiva Island, North Captiva Island (also Upper Captiva) and Useppa Island. | |
+| CS1-05 | Homepage structured data is two Person records and the brokerage as an Organization. RealEstateAgent was removed. | Per the metadata file's policy: no verified business entity, address or credential has been supplied. |
+| CS1-06 | The four AEO answers are shown inside chapters 02, 03 and 05, marked `proposed` in content. | Document 2 says they need editorial review before publication. |
+| CS1-07 | Sanity schema foundation written as seventeen plain schema objects. Sanity is not connected. | `docs/content/sanity-migration.md`. |
+| CS1-08 | Base44 homepage context and geographic taxonomy prepared in the existing app. Not published. | `src/lib/site-context.js`, app `6b1d8a5b05c2cf8cbbb4321a`. |
+
+Open: D-31 canonical URLs have no production origin (`productionOrigin` is null). D-32 verified geographic identifiers for Place structured data. D-33 the Base44 app's property records hold a temporary preview URL, which Addendum E forbids in a production contract. D-34 mobile layout shift rose from 0.000 to 0.063 because the hero now holds more text; fixing it needs font metric overrides.

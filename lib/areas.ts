@@ -38,7 +38,7 @@ export const areas: Record<AreaId, Area> = {
   },
   "barrier-islands": {
     id: "barrier-islands",
-    name: "Barrier Islands",
+    name: "Florida Gulf Coast Islands",
     accentName: "Shell",
     accent: "#963f29",
     href: "/properties/barrier-islands/",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { legalPages, primaryNav, site } from "@/lib/site";
+import { legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -30,12 +30,11 @@ export function Footer() {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/tools/">Tools of the Trade™</Link>
-              </li>
-              <li>
-                <Link href="/case-studies/">Case Studies</Link>
-              </li>
+              {secondaryNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>

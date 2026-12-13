@@ -46,3 +46,18 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/robots.txt` | System | n/a | Built: disallows everything until launch | 01A |
 | `/sitemap.xml` | System | n/a | Planned | 07A |
 | Not-found page | Not found | No | Built | 01A |
+
+## CS-01 route-change register (13 December 2026)
+
+Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed.
+
+| Change | Route | Notes |
+| --- | --- | --- |
+| Added | `/next-move/` | Labelled holding page. Its six child pages belong to CS-05 and are not linked. |
+| Rebuilt | `/` | Eight editorial chapters from `content/home.ts`. |
+| Label only | `/places/barrier-islands/` and its four island guides | Shown as Florida's Gulf Coast Islands. URLs kept. |
+| Label only | `/properties/barrier-islands/` | Shown as Florida Gulf Coast Islands Properties. URL kept. |
+| Navigation | Top bar | Buy, Sell, Next Move, Properties, Places, Our Story, and Let's Talk. |
+| Navigation | Island Living, Perspectives | Moved out of the top bar. Islanders Home leads the Places menu. Perspectives, Tools of the Trade and Case Studies are in the mobile menu and footer. |
+| Not created | `/properties/picks/`, `/perspectives/walk-with-us/`, `/perspectives/eyes-of-capital/`, `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Later sessions. Nothing links to them. |
+| Open | `/case-studies/` | Sitemap V2.0 places it at `/perspectives/case-studies/`. Left where it is until a redirect is approved. |
