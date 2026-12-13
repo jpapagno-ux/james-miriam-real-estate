@@ -16,11 +16,12 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
 | `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
 | `/properties/` | Properties gateway | Yes | Holding | 03A |
-| `/properties/south-florida/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03A |
-| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-SF-0001`) | Stage E (part) |
-| `/properties/florida-keys/` | Property search | Base URL only | Holding, with one sample card; feed not connected | 03B |
-| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples never indexed | **Template built**, one invented sample (`SAMPLE-FK-0001`) | Stage E (part) |
-| `/properties/barrier-islands/` | Curated properties, then feed | To set | Reserved until permission records exist (D-06) | Later |
+| `/properties/south-florida/` | Property search with map | Base URL only | **Built for review**: map, two unverified examples, one invented sample; feed not connected | Stage E (part) |
+| `/properties/south-florida/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples and examples never indexed | **Template built**: `SAMPLE-SF-0001`, `EXAMPLE-SF-0001`, `EXAMPLE-SF-0002` | Stage E (part) |
+| `/properties/florida-keys/` | Property search with map | Base URL only | **Built for review**: map, two unverified examples, one invented sample; feed not connected | Stage E (part) |
+| `/properties/florida-keys/[address-slug]-[listing-id]/` | Property detail | Per MLS rules; samples and examples never indexed | **Template built**: `SAMPLE-FK-0001`, `EXAMPLE-FK-0001`, `EXAMPLE-FK-0002` | Stage E (part) |
+| `/properties/barrier-islands/` | Curated properties with map (no feed) | To set | **Built for review** with two unverified examples. Nothing may be advertised here until a permission record exists (D-06) | Stage E (part) |
+| `/properties/barrier-islands/[address-slug]-[listing-id]/` | Property detail | Examples never indexed | **Template built**: `EXAMPLE-BI-0001`, `EXAMPLE-BI-0002` | Stage E (part) |
 | Search URLs with filter, sort or page parameters | Property search | No | Planned | 03A, 03B |
 | `/places/` | Places hub | Yes | Holding | 04A |
 | `/places/south-florida/`, `/places/florida-keys/`, `/places/barrier-islands/` | Region hub | Yes | Holding | 04A |
@@ -45,3 +46,18 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/robots.txt` | System | n/a | Built: disallows everything until launch | 01A |
 | `/sitemap.xml` | System | n/a | Planned | 07A |
 | Not-found page | Not found | No | Built | 01A |
+
+## CS-01 route-change register (13 December 2026)
+
+Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed.
+
+| Change | Route | Notes |
+| --- | --- | --- |
+| Added | `/next-move/` | Labelled holding page. Its six child pages belong to CS-05 and are not linked. |
+| Rebuilt | `/` | Eight editorial chapters from `content/home.ts`. |
+| Label only | `/places/barrier-islands/` and its four island guides | Shown as Florida's Gulf Coast Islands. URLs kept. |
+| Label only | `/properties/barrier-islands/` | Shown as Florida Gulf Coast Islands Properties. URL kept. |
+| Navigation | Top bar | Buy, Sell, Next Move, Properties, Places, Our Story, and Let's Talk. |
+| Navigation | Island Living, Perspectives | Moved out of the top bar. Islanders Home leads the Places menu. Perspectives, Tools of the Trade and Case Studies are in the mobile menu and footer. |
+| Not created | `/properties/picks/`, `/perspectives/walk-with-us/`, `/perspectives/eyes-of-capital/`, `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Later sessions. Nothing links to them. |
+| Open | `/case-studies/` | Sitemap V2.0 places it at `/perspectives/case-studies/`. Left where it is until a redirect is approved. |

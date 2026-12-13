@@ -13,3 +13,6 @@ coverage/
 # The supplied personal photograph stays out of the repository while it is public (decision D-22).
 # CouplePhoto falls back to a marked placeholder when the files are absent.
 public/images/people/
+
+# Copied from node_modules at build time
+public/vendor/

@@ -54,3 +54,39 @@ One row per decision. Decisions change only by pull request.
 | D-22 | Make the GitHub repository private; until then the supplied couple photograph stays out of it | James | Now |
 | D-23 | Approve or replace the draft lifestyle line for each place in `lib/places.ts` | James & Miriam | Stage F |
 | D-24 | MLS answers to three questions: may other brokers' listings be shown as picks, may listing data be used by an AI assistant, may property pages be indexed | James with BHS | Before Stage E completes |
+
+## Stage E additions (12 December 2026)
+
+Instructed by James in conversation on 12 December 2026.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| E-01 | Six real properties listed by other brokerages are used as **private examples** on the protected preview. | Facts come from public pages and are marked unverified. No listing photograph or listing description is copied. Unknown facts are left blank. Remove before any public launch. |
+| E-02 | Each example carries one **AI-generated sample image**, captioned as not being the property. | Stored in Cloudinary under `jpmp-real-estate/properties/<slug>/ai-sample-hero`. |
+| E-03 | Airtable base "JPMP-WEB-001 — Curated Properties" (Properties, Media) and the Cloudinary folders were created. | The site does not read from Airtable yet: the example data in the repo is a hand-made copy. A read token in Vercel is needed to connect it. |
+| E-04 | Each area has an accent colour, an emblem and a written tag: South Florida "Bay" `#1f5673`, Florida Keys "Reef" `#095f58`, Barrier Islands "Shell" `#963f29`. | Colour is never the only signal. Contrast is tested in `tests/areas.test.ts`. |
+| E-05 | Map search uses MapLibre, one map per area, with grouped pins and no scroll capture. | Until `NEXT_PUBLIC_MAP_STYLE_URL` is set, the preview uses OpenStreetMap's public tiles, which are for light testing only and must be replaced before launch. |
+| E-06 | `/properties/barrier-islands/` is opened for review with examples only. | The charter rule stands: no barrier-island inventory is advertised without a recorded permission or confirmed feed coverage. |
+
+Open: D-25 map-tile provider and key. D-26 verified facts for the six examples (two have none). D-27 area boundaries on the map (not drawn: no boundary data has been supplied, and none is invented).
+
+| E-07 | The property chat is named **J&M Property Advisor** and runs on a Base44 app of the same name (app ID `6b1d8a5b05c2cf8cbbb4321a`). | Phase 1: answers from one property's recorded facts, uses this site's ownership calculator output, and files showing requests in Base44. The site reaches it through `/api/advisor/` using `ADVISOR_URL`. Not connected until the Base44 app is published and that variable is set. |
+
+Open: D-28 publish the Base44 app and set `ADVISOR_URL` in Vercel. D-29 the advisor's two endpoints are open to anyone who has their address; add a shared secret or rate limit before public launch. D-30 the advisor holds its own copy of the six properties' facts, to be replaced by published content.
+
+## CS-01 (13 December 2026)
+
+Authorized by Addendum H. Governing: Addenda E, F, G, H, I.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS1-01 | Homepage rebuilt as eight chapters from the approved copy (Document 2, Addendum I revision). | Copy lives in `content/`, not in components. |
+| CS1-02 | Primary navigation follows Sitemap V2.0. | Buy, Sell, Next Move, Properties, Places, Our Story. |
+| CS1-03 | "Florida Gulf Coast Islands" replaces "Barrier Islands" everywhere a visitor reads it. | The `barrier-islands` URL segment and internal id are kept. A test fails if the old label returns. |
+| CS1-04 | Island names are Sanibel Island, Captiva Island, North Captiva Island (also Upper Captiva) and Useppa Island. | |
+| CS1-05 | Homepage structured data is two Person records and the brokerage as an Organization. RealEstateAgent was removed. | Per the metadata file's policy: no verified business entity, address or credential has been supplied. |
+| CS1-06 | The four AEO answers are shown inside chapters 02, 03 and 05, marked `proposed` in content. | Document 2 says they need editorial review before publication. |
+| CS1-07 | Sanity schema foundation written as seventeen plain schema objects. Sanity is not connected. | `docs/content/sanity-migration.md`. |
+| CS1-08 | Base44 homepage context and geographic taxonomy prepared in the existing app. Not published. | `src/lib/site-context.js`, app `6b1d8a5b05c2cf8cbbb4321a`. |
+
+Open: D-31 canonical URLs have no production origin (`productionOrigin` is null). D-32 verified geographic identifiers for Place structured data. D-33 the Base44 app's property records hold a temporary preview URL, which Addendum E forbids in a production contract. D-34 mobile layout shift rose from 0.000 to 0.063 because the hero now holds more text; fixing it needs font metric overrides.

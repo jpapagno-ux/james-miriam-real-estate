@@ -1,4 +1,5 @@
-// The market list fixed by Master Charter v1.0, section 6 (decision R-05).
+// The market list fixed by Master Charter v1.0, section 6 (decision R-05), with the official
+// names and regional label required by Addendum I. URLs keep the barrier-islands segment.
 // Lifestyle lines marked DRAFT are preview copy for James & Miriam to approve or replace.
 // Personal lines come from the charter's personal brand story (section 4).
 
@@ -16,6 +17,7 @@ export type Community = {
   name: string;
   region: RegionSlug;
   line: string; // DRAFT lifestyle statement
+  altNames?: string[]; // other names the place is known by (Addendum I)
   personal?: string; // from the charter's personal story
   signature?: boolean; // shown in the homepage Signature Places gallery
   photoBrief: string; // what the commissioned or licensed photograph should show
@@ -24,7 +26,7 @@ export type Community = {
 export const regions: Region[] = [
   { slug: "south-florida", name: "South Florida", character: "Architectural, metropolitan, sophisticated.", feed: "south-florida" },
   { slug: "florida-keys", name: "The Florida Keys", character: "Natural, coastal, relaxed.", feed: "florida-keys" },
-  { slug: "barrier-islands", name: "The Barrier Islands", character: "Gulf islands, some reached only by water.", feed: null },
+  { slug: "barrier-islands", name: "Florida’s Gulf Coast Islands", character: "Gulf islands, some reached only by water.", feed: null },
 ];
 
 export const communities: Community[] = [
@@ -39,9 +41,9 @@ export const communities: Community[] = [
   { slug: "summerland-key", name: "Summerland Key", region: "florida-keys", line: "A quieter Lower Keys island.", personal: "This was home.", photoBrief: "Summerland Key canal-front homes" },
   { slug: "lower-keys", name: "Lower Keys", region: "florida-keys", line: "Backcountry water and open sky.", photoBrief: "Lower Keys backcountry islands from the air" },
   { slug: "key-west", name: "Key West", region: "florida-keys", line: "The end of the road.", photoBrief: "Key West historic district street" },
-  { slug: "sanibel", name: "Sanibel", region: "barrier-islands", line: "A Gulf island reached by causeway.", signature: true, photoBrief: "Sanibel beach and shoreline" },
-  { slug: "captiva", name: "Captiva", region: "barrier-islands", line: "Past Sanibel, where the road ends.", signature: true, photoBrief: "Captiva beach at sunset" },
-  { slug: "north-captiva", name: "North Captiva", region: "barrier-islands", line: "Reached by boat or small plane.", personal: "Where we are building now.", signature: true, photoBrief: "North Captiva from the air" },
+  { slug: "sanibel", name: "Sanibel Island", region: "barrier-islands", line: "A Gulf island reached by causeway.", signature: true, photoBrief: "Sanibel beach and shoreline" },
+  { slug: "captiva", name: "Captiva Island", region: "barrier-islands", line: "Past Sanibel, where the road ends.", signature: true, photoBrief: "Captiva beach at sunset" },
+  { slug: "north-captiva", name: "North Captiva Island", altNames: ["Upper Captiva"], region: "barrier-islands", line: "Reached by boat or small plane.", personal: "Where we are building now.", signature: true, photoBrief: "North Captiva from the air" },
   { slug: "useppa-island", name: "Useppa Island", region: "barrier-islands", line: "A private island reached by boat.", personal: "Our second home for more than six years.", signature: true, photoBrief: "Useppa Island docks and shoreline" },
 ];
 

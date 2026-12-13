@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "route": "/",
+  "title": "James & Miriam Papagno | South Florida, Keys & Island Real Estate",
+  "description": "James & Miriam Papagno, Brown Harris Stevens. Real estate in South Florida, the Florida Keys, Sanibel, Captiva, North Captiva and Useppa Island.",
+  "h1": "Experience Changes Your Perspective.",
+  "canonicalPath": "/",
+  "productionOrigin": null,
+  "previewRobots": {
+    "index": false,
+    "follow": false
+  },
+  "searchIntent": [
+    "South Florida real estate representation",
+    "Florida Keys real estate representation",
+    "luxury waterfront homes",
+    "buyer and seller advisory",
+    "island ownership",
+    "Sanibel Island real estate",
+    "Captiva Island luxury real estate",
+    "North Captiva Island real estate",
+    "Useppa Island real estate",
+    "real estate life transitions"
+  ],
+  "serviceAreas": [
+    "Miami",
+    "South Miami",
+    "Pinecrest",
+    "Fort Lauderdale",
+    "Fort Lauderdale Isles and Waterways",
+    "Florida Keys",
+    "Key Largo",
+    "Islamorada",
+    "Marathon",
+    "Summerland Key",
+    "Lower Keys",
+    "Key West",
+    "Sanibel Island",
+    "Captiva Island",
+    "North Captiva Island",
+    "Useppa Island"
+  ],
+  "openGraph": {
+    "type": "website",
+    "image": null
+  },
+  "structuredDataPolicy": "Generate only verified visible facts; model individuals as Person and brokerage as Organization; use RealEstateAgent only for a verified applicable business entity. No invented ratings, address, or credentials.",
+  "aeoQuestions": [
+    "Where do James and Miriam work?",
+    "How do they help buyers?",
+    "How do they help sellers?",
+    "Can they help if I am not sure whether to move?"
+  ]
+}

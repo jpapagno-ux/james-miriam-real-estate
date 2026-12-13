@@ -1,3 +1,5 @@
+import { navigation } from "@/content/navigation";
+
 // Single source for names, contact details and navigation.
 // Every value marked VERIFY must be confirmed with Brown Harris Stevens before launch.
 
@@ -18,18 +20,10 @@ export const site = {
 
 export type NavItem = { label: string; href: string };
 
-// Primary navigation as set by Master Charter v1.0, section 8.
-export const primaryNav: NavItem[] = [
-  { label: "Buy", href: "/buy/" },
-  { label: "Sell", href: "/sell/" },
-  { label: "Properties", href: "/properties/" },
-  { label: "Places", href: "/places/" },
-  { label: "Island Living", href: "/islanders-home/" },
-  { label: "Our Story", href: "/our-story/" },
-  { label: "Perspectives", href: "/perspectives/" },
-];
-
-export const letsTalk: NavItem = { label: "Let’s Talk", href: "/contact/" };
+// Navigation is editorial content: it lives in content/navigation.ts (Addendum G, Sitemap V2.0).
+export const primaryNav: NavItem[] = navigation.primary;
+export const secondaryNav: NavItem[] = navigation.secondary;
+export const letsTalk: NavItem = navigation.cta;
 
 // Sections that exist in the route registry but are not built yet.
 export const pendingSections: Record<string, { title: string; summary: string }> = {
@@ -41,13 +35,17 @@ export const pendingSections: Record<string, { title: string; summary: string }>
     title: "Sell",
     summary: "Seller strategy from advisors who have also sat on the buyer’s and the lender’s side of the table.",
   },
+  "next-move": {
+    title: "What’s Your Next Move?",
+    summary: "Life changes. So do your real estate needs. Staying, selling, buying, building or relocating.",
+  },
   properties: {
     title: "Properties",
-    summary: "Two separate property searches: South Florida and the Florida Keys.",
+    summary: "Two separate property searches, South Florida and the Florida Keys, and hand-chosen Gulf Coast island homes.",
   },
   places: {
     title: "Places",
-    summary: "South Florida, the Florida Keys and the barrier islands, from people who have lived there.",
+    summary: "South Florida, the Florida Keys and the Gulf Coast islands, from people who have lived there.",
   },
   "islanders-home": {
     title: "The Islanders Home™",

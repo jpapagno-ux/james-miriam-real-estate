@@ -43,8 +43,25 @@ describe("IDX feed separation", () => {
     }
   });
 
-  it("the shared property components import from neither feed", () => {
-    const code = readFileSync(path.resolve(__dirname, "..", "components", "Property.tsx"), "utf8");
-    expect(code).not.toMatch(/idx\/(south-florida|florida-keys)/);
+  it("the shared property components import from no listing source", () => {
+    for (const name of ["Property.tsx", "AreaProperties.tsx", "PropertyMap.tsx", "AreaTag.tsx"]) {
+      const code = readFileSync(path.resolve(__dirname, "..", "components", name), "utf8");
+      expect(code, name).not.toMatch(/idx\/(south-florida|florida-keys)|curated\//);
+    }
+  });
+
+  it("the barrier-islands routes and curated source touch neither feed", () => {
+    const routes = path.resolve(__dirname, "..", "app", "(site)", "properties", "barrier-islands");
+    const curated = path.resolve(__dirname, "..", "lib", "curated");
+    for (const f of [...files(routes), ...files(curated)]) {
+      expect(readFileSync(f, "utf8"), f).not.toMatch(/idx\/(south-florida|florida-keys)/);
+    }
+  });
+
+  it("neither feed's routes import the curated source", () => {
+    const routes = path.resolve(__dirname, "..", "app", "(site)", "properties");
+    for (const feed of ["south-florida", "florida-keys"]) {
+      for (const f of files(path.join(routes, feed))) expect(readFileSync(f, "utf8"), f).not.toMatch(/curated\//);
+    }
   });
 });
