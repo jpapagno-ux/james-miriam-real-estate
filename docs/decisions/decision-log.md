@@ -25,6 +25,9 @@ One row per decision. Decisions change only by pull request.
 | C-02 | 2026-12-12 | No animation library. CSS transitions, CSS scroll-driven animation and one IntersectionObserver cover Stage C. Revisit only if a later stage needs timeline or pinned-scroll scenes. | Build decision, for review | Stage A–C report |
 | C-03 | 2026-12-12 | Vercel project `james-miriam-real-estate` created under James Papagno Projects, linked to this repository, Vercel sign-in required on all deployments. | James | Chat |
 | C-04 | 2026-12-12 | The concept boards are AI-generated references for layout only. They are not stored in the repository, cropped or published. | Asset handoff note | Visual handoff README |
+| C-05 | 2026-12-12 | Two invented sample listings (Miami and Islamorada) built to review the property page. Each is flagged `isSample`, labelled on the page, never indexed, and removed when its feed is connected. | James | Chat |
+| C-06 | 2026-12-12 | Featured properties: James & Miriam keep a list of MLS numbers with an area and a note; the site pulls live data by ID. Other brokers' listings carry the listing broker's credit and are labelled as picks, not as the team's listings, pending MLS rules. | James, for MLS confirmation | Chat |
+| C-07 | 2026-12-12 | Agent knowledge on property pages: permitted MLS fields, county property appraiser and flood data, and the site's own content. Courthouse documents (deeds, mortgages, liens, foreclosure filings) stay out of the public chat. | Proposed, for review | Chat |
 
 ## Open
 
@@ -50,3 +53,4 @@ One row per decision. Decisions change only by pull request.
 | D-21 | Tailwind CSS: migrate the existing plain-CSS token system to Tailwind, as Addendum C lists it, or keep plain CSS | James | Stage D |
 | D-22 | Make the GitHub repository private; until then the supplied couple photograph stays out of it | James | Now |
 | D-23 | Approve or replace the draft lifestyle line for each place in `lib/places.ts` | James & Miriam | Stage F |
+| D-24 | MLS answers to three questions: may other brokers' listings be shown as picks, may listing data be used by an AI assistant, may property pages be indexed | James with BHS | Before Stage E completes |
