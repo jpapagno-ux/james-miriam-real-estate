@@ -7,7 +7,7 @@ Instructions: `docs/charter/ADDENDUM-J-DA-01.md`. Nothing is connected, indexed 
 
 | # | DA-01 says | Current build / earlier instruction | Handling |
 | --- | --- | --- | --- |
-| 1 | Miami Beach office: 1820 Bay Rd | James, same day: "Use south pointe office and South Miami as we use both offices" (40 South Pointe Drive, Suite 110) | South Pointe kept. **James to choose.** |
+| 1 | Miami Beach office: 1820 Bay Rd | James, same day: "Use south pointe office and South Miami as we use both offices" (40 South Pointe Drive, Suite 110) | South Pointe kept. Confirmed by James the same day. |
 | 2 | Logo in supplied charcoal, white on dark only after approval, no recolouring | Navy and ivory recolour approved in chat earlier the same day | Switched to the supplied charcoal and white. White remains provisional. |
 | 3 | Proposed tagline "Two Perspectives. One Commitment." | Approved "Experience Changes Your Perspective." | Approved line kept. **Owner decision.** |
 | 4 | Advisor pages at `/james` and `/miriam` | Registry had planned, never built, `/our-story/james-papagno/` and `/our-story/miriam-papagno/` | Built at `/james/` and `/miriam/`. Planned routes withdrawn; nothing linked to them. |

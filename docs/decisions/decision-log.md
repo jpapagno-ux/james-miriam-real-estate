@@ -144,7 +144,7 @@ Full account: `docs/sessions/DA-01-REPORT.md`.
 | --- | --- | --- |
 | DA-01 | Advisor pages are `/james/` and `/miriam/`; the personal subdomains redirect to them. | Supersedes the planned `/our-story/...` profile routes. |
 | DA-02 | The brokerage logo uses the supplied charcoal and white only. | Supersedes LOGO-01's navy and ivory. White is provisional. |
-| DA-03 | Miami Beach office stays as South Pointe until James chooses between it and 1820 Bay Rd. | Open. |
+| DA-03 | The Miami Beach office shown is South Pointe, 40 South Pointe Drive, Suite 110. | Confirmed by James, 14 December 2026, over 1820 Bay Rd in the DA-01 package. |
 | DA-04 | The approved brand statement is kept; "Two Perspectives. One Commitment." is not used. | Owner decision open. |
 | DA-05 | Miriam's email is mgilmore@bhsusa.com. | Confirmed by James. |
 | DA-06 | Advisor pages stay out of search and the sitemap until their content is approved. | `publicationState` in `content/agents.ts`. |

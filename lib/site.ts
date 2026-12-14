@@ -35,9 +35,8 @@ export const site = {
   ],
   // Brown Harris Stevens offices (brokerage offices, not team-owned locations). No primary
   // office is assigned (DA-01 §4). South Miami address, telephone and website are owner
-  // supplied. CONFLICT, awaiting James: he said on 14 December 2026 "Use south pointe office
-  // and South Miami as we use both offices"; the DA-01 package of the same day lists
-  // 1820 Bay Rd, Miami Beach instead. South Pointe is kept until he chooses. No Miami Beach
+  // supplied. Miami Beach is the South Pointe office: James confirmed "show South Pointe" on
+  // 14 December 2026, over the 1820 Bay Rd address in the DA-01 package. No Miami Beach
   // telephone was supplied, so none is shown. Affiliation is not yet verified with the brokerage.
   offices: [
     { key: "south-miami", name: "South Miami", lines: ["7500 Red Road, Suite A", "South Miami, FL 33143"], phone: "305.662.9975", phoneHref: "tel:+13056629975", website: "https://www.bhsusa.com/", affiliationVerified: false },
