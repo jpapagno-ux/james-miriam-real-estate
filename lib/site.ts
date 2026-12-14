@@ -23,11 +23,11 @@ export const site = {
   brandStatement: "Experience Changes Your Perspective.",
   // Contact details as supplied by James on 14 December 2026.
   // The papagnoteam.com mailboxes are shown only once they exist: until then the
-  // brokerage addresses are used. VERIFY: james@bhsusa.com (jpapagno@bhsusa.com was given earlier).
+  // brokerage addresses are used. James confirmed jpapagno@bhsusa.com on 14 December 2026.
   // NMLS: the ID only, never a mortgage company name (James's standing rule: the real estate
   // and mortgage licences are not mixed in marketing). Miriam's ID has not been supplied.
   people: [
-    { key: "james", name: "James Papagno", phone: "561.479.6355", phoneHref: "tel:+15614796355", email: "james@bhsusa.com", teamEmail: "james@papagnoteam.com", language: null, nmls: "461234" },
+    { key: "james", name: "James Papagno", phone: "561.479.6355", phoneHref: "tel:+15614796355", email: "jpapagno@bhsusa.com", teamEmail: "james@papagnoteam.com", language: null, nmls: "461234" },
     { key: "miriam", name: "Miriam Papagno", phone: "305.803.2323", phoneHref: "tel:+13058032323", email: "miriam@bhsusa.com", teamEmail: "miriam@papagnoteam.com", language: "Se habla español", nmls: null },
   ],
   // Both Brown Harris Stevens offices James and Miriam work from (stated 14 December 2026).
@@ -40,7 +40,7 @@ export const site = {
   contact: {
     phone: "561.479.6355",
     phoneHref: "tel:+15614796355",
-    email: "james@bhsusa.com",
+    email: "jpapagno@bhsusa.com",
   },
   language: "Se habla español",
 } as const;

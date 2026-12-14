@@ -130,7 +130,7 @@ Instructed by James in conversation on 14 December 2026.
 | ID | Decision | Notes |
 | --- | --- | --- |
 | LOGO-01 | The Brown Harris Stevens logo appears in the header and footer in navy `#10232E` on light backgrounds and ivory `#F4F0E9` on dark ones, with `www.PapagnoTeam.com`. | Made from the JPEG James supplied, recoloured only. **Pending:** Brown Harris Stevens approval of the recolouring, and a vector file. On phones the header shows the logo and names; the address is in the footer. |
-| CONTACT-01 | James: 561.479.6355, james@bhsusa.com. Miriam: 305.803.2323, miriam@bhsusa.com, Se habla español. | The papagnoteam.com addresses are recorded and not shown, because the mailboxes do not exist yet. james@bhsusa.com differs from the earlier jpapagno@bhsusa.com and needs confirming. |
+| CONTACT-01 | James: 561.479.6355, jpapagno@bhsusa.com (confirmed by James, 14 December 2026). Miriam: 305.803.2323, miriam@bhsusa.com, Se habla español. | The papagnoteam.com addresses are recorded and not shown, because the mailboxes do not exist yet. |
 | OFFICE-01 | Both offices are listed: 7500 Red Road, Suite A, South Miami, FL 33143, and 40 South Pointe Drive, Suite 110, Miami Beach, FL 33139. | Read from bhsusa.com agent pages on 14 December 2026. Not yet in structured data. Closes D-40. |
 | NMLS-01 | James's NMLS ID 461234 is shown beside his contact details. No mortgage company is named. | A test fails if a mortgage company name appears in the site. |
 
