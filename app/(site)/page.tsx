@@ -48,8 +48,8 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", url: `${seo.productionOrigin}/`, name: site.team, description: seo.description, inLanguage: "en-US" },
-    { "@type": "Person", name: "James Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
-    { "@type": "Person", name: "Miriam Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
+    { "@type": "Person", name: "James Papagno", telephone: site.people[0].phone, worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
+    { "@type": "Person", name: "Miriam Papagno", telephone: site.people[1].phone, worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
   ],
 };
 

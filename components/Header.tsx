@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navigation } from "@/content/navigation";
-import { letsTalk, secondaryNav, site } from "@/lib/site";
+import { domains, letsTalk, secondaryNav, site } from "@/lib/site";
+import { BrokerageLogo } from "./BrokerageLogo";
 import { communitiesIn, regions } from "@/lib/places";
 import { Slot } from "./Slot";
 
@@ -148,9 +149,12 @@ export function Header() {
   return (
     <header className={cls} onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
       <div className="wrap header-bar">
-        <Link href="/" className="lockup">
-          <span>{site.team}</span>
-          <span>{site.brokerage}</span>
+        <Link href="/" className="lockup lockup-logo">
+          <BrokerageLogo />
+          <span className="lockup-text">
+            <span>{site.team}</span>
+            <span className="lockup-url">{domains.display}</span>
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="primary-nav">
@@ -213,9 +217,12 @@ export function Header() {
 
       <div id="mobile-sheet" className="sheet" hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu">
         <div className="sheet-bar">
-          <span className="lockup" aria-hidden="true">
-            <span>{site.team}</span>
-            <span>{site.brokerage}</span>
+          <span className="lockup lockup-logo" aria-hidden="true">
+            <span className="bhs-mark" />
+            <span className="lockup-text">
+              <span>{site.team}</span>
+              <span className="lockup-url">{domains.display}</span>
+            </span>
           </span>
           <button type="button" className="menu-button" ref={sheetClose} onClick={() => setSheet(false)}>
             Close

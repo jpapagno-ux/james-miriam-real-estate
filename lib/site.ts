@@ -11,6 +11,7 @@ export const domains = {
   origin: "https://papagnoteam.com",
   redirects: ["www.papagnoteam.com", "papagno.team", "www.papagno.team"],
   individuals: { james: "james.papagnoteam.com", miriam: "miriam.papagnoteam.com" },
+  display: "www.PapagnoTeam.com", // as shown beneath the brokerage logo
   connected: false,
 } as const;
 
@@ -20,11 +21,26 @@ export const site = {
   descriptor: "Real Estate & Lifestyle Advisory",
   brokerage: "Brown Harris Stevens", // VERIFY: exact licensed brokerage name for Florida advertising
   brandStatement: "Experience Changes Your Perspective.",
+  // Contact details as supplied by James on 14 December 2026.
+  // The papagnoteam.com mailboxes are shown only once they exist: until then the
+  // brokerage addresses are used. VERIFY: james@bhsusa.com (jpapagno@bhsusa.com was given earlier).
+  // NMLS: the ID only, never a mortgage company name (James's standing rule: the real estate
+  // and mortgage licences are not mixed in marketing). Miriam's ID has not been supplied.
+  people: [
+    { key: "james", name: "James Papagno", phone: "561.479.6355", phoneHref: "tel:+15614796355", email: "james@bhsusa.com", teamEmail: "james@papagnoteam.com", language: null, nmls: "461234" },
+    { key: "miriam", name: "Miriam Papagno", phone: "305.803.2323", phoneHref: "tel:+13058032323", email: "miriam@bhsusa.com", teamEmail: "miriam@papagnoteam.com", language: "Se habla español", nmls: null },
+  ],
+  // Both Brown Harris Stevens offices James and Miriam work from (stated 14 December 2026).
+  // Addresses as published on bhsusa.com agent pages, read 14 December 2026.
+  offices: [
+    { key: "south-miami", name: "South Miami", lines: ["7500 Red Road, Suite A", "South Miami, FL 33143"] },
+    { key: "miami-beach", name: "Miami Beach, South Pointe", lines: ["40 South Pointe Drive, Suite 110", "Miami Beach, FL 33139"] },
+  ],
+  // The single number and address used where only one fits (call buttons, holding pages).
   contact: {
-    // VERIFY: confirm the published phone and email, and add Miriam's details.
     phone: "561.479.6355",
     phoneHref: "tel:+15614796355",
-    email: "jpapagno@bhsusa.com",
+    email: "james@bhsusa.com",
   },
   language: "Se habla español",
 } as const;
