@@ -324,3 +324,59 @@
 .explorer-head .lede {
   max-width: var(--measure);
 }
+
+/* Sell page (CS-03). Existing tokens only. */
+.sell-ivory {
+  background: var(--ivory);
+}
+.sell-cards {
+  list-style: none;
+  margin: 32px 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.sell-cards li {
+  border: var(--border);
+  background: var(--paper);
+  padding: 28px;
+}
+.sell-cards h3 {
+  margin: 0 0 10px;
+}
+.sell-cards p {
+  margin: 0;
+}
+.sell-cards p::first-letter {
+  text-transform: uppercase;
+}
+.process-steps p::first-letter {
+  text-transform: uppercase;
+}
+.sell-guides {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sell-secondary {
+  background: var(--navy);
+  color: var(--ivory);
+  padding: 0 0 64px;
+  margin-top: -1px;
+}
+.sell-secondary a {
+  color: var(--ivory);
+}
+@media (min-width: 900px) {
+  .sell-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* Six selling steps sit on one row on wide screens (the buying process has five). */
+@media (min-width: 900px) {
+  .process-steps:has(> li:nth-child(6)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

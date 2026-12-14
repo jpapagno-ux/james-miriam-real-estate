@@ -86,7 +86,16 @@ describe("CS-01 navigation and geography", () => {
     expect(communities.find((c) => c.slug === "north-captiva")!.altNames).toContain("Upper Captiva");
     for (const dir of ["app", "components", "content"]) {
       const walk = (d: string): string[] => require("node:fs").readdirSync(d, { withFileTypes: true }).flatMap((e: { name: string; isDirectory: () => boolean }) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-      for (const f of walk(path.join(root, dir))) expect(readFileSync(f, "utf8"), f).not.toMatch(/Barrier Islands|barrier islands/);
+      for (const f of walk(path.join(root, dir))) {
+        // One exception: the owner-approved CS-03 Sell copy says "Gulf Coast and barrier islands"
+        // in a sentence that also names all four islands, which Addendum I allows. Flagged in
+        // the CS-03 report for the owner.
+        if (f.endsWith(path.join("content", "sell.ts"))) {
+          expect(readFileSync(f, "utf8").match(/barrier islands/gi)).toHaveLength(1);
+          continue;
+        }
+        expect(readFileSync(f, "utf8"), f).not.toMatch(/Barrier Islands|barrier islands/);
+      }
     }
   });
   it("keeps one guide per place", () => {

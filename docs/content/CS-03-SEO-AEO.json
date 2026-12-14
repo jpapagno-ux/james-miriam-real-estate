@@ -1,0 +1,22 @@
+{
+  "status": "proposed; verify existing route conventions and approved DA-01 origin",
+  "path": "/sell/",
+  "canonical": "https://papagnoteam.com/sell/",
+  "title": "Sell Your Florida Home | James & Miriam Papagno",
+  "description": "Explore a thoughtful approach to selling your Florida home, from pricing and preparation to marketing and estimated net proceeds.",
+  "h1": "See Beyond the Sale.",
+  "schemaTypes": [
+    "WebPage",
+    "Service",
+    "BreadcrumbList"
+  ],
+  "schemaNotes": "Reuse accepted team and brokerage identifiers. Service area and provider must reflect verified facts. FAQ content visible; no rich-result promise. No ratings or invented credentials.",
+  "internalLinkCandidates": [
+    "/james",
+    "/miriam",
+    "/buy/",
+    "/tools/"
+  ],
+  "linkRule": "Resolve against actual route inventory; include existing seller net proceeds tool and published community guides only.",
+  "indexing": "Protected/noindex preview; production only on owner launch approval."
+}

@@ -77,3 +77,29 @@ export type AdvisoryBuy = {
   faqs: { _key: "faqs"; heading: string; items: Faq[] };
   consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta };
 };
+
+export type TextBlock = { _key: string; heading: string; body: string[]; note?: string };
+export type AdvisorySell = {
+  _id: "advisory-sell";
+  _type: "advisoryPage";
+  slug: "sell";
+  canonicalPath: "/sell/";
+  publicationState: PublicationState;
+  copySource: string;
+  reviewedAt: string | null;
+  eyebrow: string;
+  hero: { heading: string; body: string[]; ctas: Cta[]; media: MediaBrief };
+  framework: TextBlock;
+  preparation: { _key: "preparation"; heading: string; items: { _key: string; title: string; summary: string }[]; note: string };
+  pricing: TextBlock;
+  marketing: TextBlock;
+  netProceeds: { _key: "capital"; heading: string; body: string[]; tools: Cta[]; media: MediaBrief };
+  geography: TextBlock;
+  specialist: TextBlock;
+  process: { _key: "process"; heading: string; steps: { _key: string; title: string; summary: string }[] };
+  faqs: { _key: "faqs"; heading: string; items: Faq[] };
+  consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta; secondary: Cta };
+  // Sentences in the source that instruct the builder rather than address the reader.
+  // They are recorded, not displayed, and are flagged for the owner (CS-03 report).
+  withheld: { sentence: string; reason: string }[];
+};

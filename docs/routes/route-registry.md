@@ -11,7 +11,7 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/` | Home | Yes | **Built**: Addendum C homepage, sections 01 to 09 | Stage C |
 | `/buy/` | Advisory hub | Yes | Holding | 02B |
 | `/buy/[topic]/` | Advisory page | Yes | Planned | 02B |
-| `/sell/` | Advisory hub | Yes | Holding | 02B |
+| `/sell/` | Why Sell With Us (CS-03) | Yes | Built | CS-03 |
 | `/sell/luxury-home-strategy/` | Advisory page | Yes | Planned | 02B |
 | `/sell/home-valuation/` | Valuation request | Yes | Planned | 02B |
 | `/complex-situations/` and `/complex-situations/[situation]/` | Advisory hub and page | Yes | Planned | 02B |
