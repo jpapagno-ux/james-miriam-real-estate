@@ -127,7 +127,7 @@ describe("contact details and brokerage logo", () => {
   it("lists James and Miriam with the details supplied", () => {
     expect(site.people.map((p) => [p.name, p.phone, p.email])).toEqual([
       ["James Papagno", "561.479.6355", "jpapagno@bhsusa.com"],
-      ["Miriam Papagno", "305.803.2323", "miriam@bhsusa.com"],
+      ["Miriam Papagno", "305.803.2323", "mgilmore@bhsusa.com"],
     ]);
     for (const p of site.people) expect(p.phoneHref).toBe("tel:+1" + p.phone.replace(/\D/g, ""));
     expect(site.people[1]!.language).toBe("Se habla español");

@@ -130,8 +130,21 @@ Instructed by James in conversation on 14 December 2026.
 | ID | Decision | Notes |
 | --- | --- | --- |
 | LOGO-01 | The Brown Harris Stevens logo appears in the header and footer in navy `#10232E` on light backgrounds and ivory `#F4F0E9` on dark ones, with `www.PapagnoTeam.com`. | Made from the JPEG James supplied, recoloured only. **Pending:** Brown Harris Stevens approval of the recolouring, and a vector file. On phones the header shows the logo and names; the address is in the footer. |
-| CONTACT-01 | James: 561.479.6355, jpapagno@bhsusa.com (confirmed by James, 14 December 2026). Miriam: 305.803.2323, miriam@bhsusa.com, Se habla español. | The papagnoteam.com addresses are recorded and not shown, because the mailboxes do not exist yet. |
+| CONTACT-01 | James: 561.479.6355, jpapagno@bhsusa.com (confirmed by James, 14 December 2026). Miriam: 305.803.2323, mgilmore@bhsusa.com (confirmed by James, 14 December 2026), Se habla español. | The papagnoteam.com addresses are recorded and not shown, because the mailboxes do not exist yet. |
 | OFFICE-01 | Both offices are listed: 7500 Red Road, Suite A, South Miami, FL 33143, and 40 South Pointe Drive, Suite 110, Miami Beach, FL 33139. | Read from bhsusa.com agent pages on 14 December 2026. Not yet in structured data. Closes D-40. |
 | NMLS-01 | James's NMLS ID 461234 is shown beside his contact details. No mortgage company is named. | A test fails if a mortgage company name appears in the site. |
 
 Open: D-43 Miriam's NMLS ID. D-44 the brokerage and licensing disclosure text, to come from Brown Harris Stevens. D-45 the official REALTOR® logo file from the National Association of REALTORS®, and confirmation of membership. D-46 individual portraits of James and Miriam.
+
+## JPMP-DA-01 (14 December 2026)
+
+Full account: `docs/sessions/DA-01-REPORT.md`.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| DA-01 | Advisor pages are `/james/` and `/miriam/`; the personal subdomains redirect to them. | Supersedes the planned `/our-story/...` profile routes. |
+| DA-02 | The brokerage logo uses the supplied charcoal and white only. | Supersedes LOGO-01's navy and ivory. White is provisional. |
+| DA-03 | Miami Beach office stays as South Pointe until James chooses between it and 1820 Bay Rd. | Open. |
+| DA-04 | The approved brand statement is kept; "Two Perspectives. One Commitment." is not used. | Owner decision open. |
+| DA-05 | Miriam's email is mgilmore@bhsusa.com. | Confirmed by James. |
+| DA-06 | Advisor pages stay out of search and the sitemap until their content is approved. | `publicationState` in `content/agents.ts`. |

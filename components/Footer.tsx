@@ -17,7 +17,9 @@ export function Footer() {
             <ul className="footer-people">
               {site.people.map((p) => (
                 <li key={p.key}>
-                  <span className="footer-name">{p.name}</span>
+                  <Link href={domains.agentPaths[p.key]} className="footer-name">
+                    {p.name}
+                  </Link>
                   <a href={p.phoneHref}>{p.phone}</a>
                   <a href={`mailto:${p.email}`}>{p.email}</a>
                   {p.language ? <span lang="es">{p.language}</span> : null}
@@ -35,6 +37,7 @@ export function Footer() {
                       <span key={l}>{l}</span>
                     ))}
                   </address>
+                  {o.phoneHref ? <a href={o.phoneHref}>{o.phone}</a> : null}
                 </li>
               ))}
             </ul>

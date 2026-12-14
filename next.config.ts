@@ -7,6 +7,20 @@ const indexable = process.env.SITE_INDEXABLE === "true";
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  // DA-01 §2. One site, one canonical address. Every other host redirects to a fixed,
+  // known target on https://papagnoteam.com. Query strings (UTM tags) are carried over.
+  // These rules do nothing until the hosts are connected in Vercel and DNS, which needs approval.
+  async redirects() {
+    const origin = "https://papagnoteam.com";
+    const host = (value: string) => [{ type: "host" as const, value }];
+    return [
+      { source: "/:path*", has: host("james.papagnoteam.com"), destination: `${origin}/james/`, permanent: true },
+      { source: "/:path*", has: host("miriam.papagnoteam.com"), destination: `${origin}/miriam/`, permanent: true },
+      // Whole-site hosts keep the path. At launch the same redirect is also set on the domain
+      // in Vercel, which keeps the closing slash; this rule is the backstop.
+      ...["www.papagnoteam.com", "papagno.team", "www.papagno.team"].map((h) => ({ source: "/:path*", has: host(h), destination: `${origin}/:path*`, permanent: true })),
+    ];
+  },
   async headers() {
     return [
       {

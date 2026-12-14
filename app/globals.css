@@ -1001,8 +1001,8 @@ a.card:hover {
   display: inline-block;
   flex: none;
   height: 46px;
-  aspect-ratio: 685 / 479;
-  background: currentColor;
+  aspect-ratio: 687 / 480;
+  background: #494949; /* the supplied charcoal */
   -webkit-mask: url("/brand/brown-harris-stevens-mark.png") center / contain no-repeat;
   mask: url("/brand/brown-harris-stevens-mark.png") center / contain no-repeat;
 }
@@ -1112,5 +1112,42 @@ a.card:hover {
   }
   .lockup-text span {
     white-space: normal;
+  }
+}
+
+/* White version of the brokerage wordmark on dark backgrounds (provisional, DA-01 §3). */
+.on-dark .bhs-mark,
+.site-header.on-hero:not(.is-scrolled):not(.menu-open) .bhs-mark {
+  background: #fff;
+}
+.footer-offices li > a {
+  display: inline-block;
+  margin-top: 4px;
+}
+a.footer-name {
+  text-decoration: none;
+}
+a.footer-name:hover {
+  text-decoration: underline;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A long button label wraps inside a narrow screen instead of pushing the page sideways. */
+.button {
+  max-width: 100%;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .button {
+    white-space: normal;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    line-height: 1.3;
   }
 }
