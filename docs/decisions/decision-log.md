@@ -104,3 +104,21 @@ Open: D-31 canonical URLs have no production origin (`productionOrigin` is null)
 | CS2-07 | Structured data on `/buy/` is WebPage and BreadcrumbList. No FAQ markup. | Per SEO-AEO.json. |
 
 Open: D-35 approval of the CS-02 copy. D-36 the buyer representation and compensation answer needs Brown Harris Stevens review. D-37 merge order for #2, #3, #4 and this work to reach `main`.
+
+## Domains and brand structure (14 December 2026)
+
+Stated by James in conversation on 14 December 2026.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| DOM-01 | The production domain is `papagnoteam.com`. | Bought at GoDaddy. Recorded in `lib/site.ts` as the canonical origin. Closes D-31. |
+| DOM-02 | `papagno.team` was also bought. | It redirects to `papagnoteam.com`. One address is used everywhere. |
+| DOM-03 | James and Miriam are promoted as a couple and also individually, on subdomains. | Planned as `james.papagnoteam.com` and `miriam.papagnoteam.com`. Names not yet confirmed. Subdomains are DNS records, not purchases. |
+| DOM-04 | No domain is connected to Vercel yet. | The site stays sign-in protected and unindexed until launch is approved. |
+
+Open:
+- D-38 A new addendum is being written for the couple-plus-individual structure. It changes Addendum G's rule against additional signature brands, and should say so.
+- D-39 Brown Harris Stevens to confirm the "Papagno Team" name and domain under Florida team-advertising rules. The site's visible team name is unchanged until then.
+- D-40 Two Brown Harris Stevens office addresses, to be supplied and verified before they appear in the footer or structured data.
+- D-41 Logo and its colour tone, to be supplied. Contrast to be tested before use.
+- D-42 What each individual subdomain contains, and whether it is a short profile site or a section of the main site.

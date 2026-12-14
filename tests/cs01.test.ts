@@ -6,7 +6,7 @@ import { navigation } from "@/content/navigation";
 import perspective360 from "@/content/perspective360.json";
 import seo from "@/content/seo/home.json";
 import { communities, regions } from "@/lib/places";
-import { pendingSections } from "@/lib/site";
+import { domains, pendingSections } from "@/lib/site";
 import { areas } from "@/lib/areas";
 import { schemaTypeNames, schemaTypes } from "@/sanity/schemaTypes";
 
@@ -108,5 +108,17 @@ describe("Sanity schema foundation", () => {
   });
   it("gives every document a publication state", () => {
     for (const t of schemaTypes.filter((t) => t.type === "document" && !["siteSettings", "navigation"].includes(t.name))) expect(t.fields.map((f) => f.name), t.name).toContain("publicationState");
+  });
+});
+
+describe("domains", () => {
+  it("uses papagnoteam.com as the one production address", () => {
+    expect(domains.origin).toBe("https://papagnoteam.com");
+    expect(seo.productionOrigin).toBe(domains.origin);
+    expect(domains.redirects).toContain("papagno.team");
+    expect(Object.values(domains.individuals)).toEqual(["james.papagnoteam.com", "miriam.papagnoteam.com"]);
+  });
+  it("is not marked connected until launch is approved", () => {
+    expect(domains.connected).toBe(false);
   });
 });

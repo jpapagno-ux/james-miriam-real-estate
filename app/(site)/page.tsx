@@ -47,7 +47,7 @@ const areaServed = seo.serviceAreas.map((name) => ({ "@type": "Place", name: `${
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", name: site.team, description: seo.description, inLanguage: "en-US" },
+    { "@type": "WebSite", url: `${seo.productionOrigin}/`, name: site.team, description: seo.description, inLanguage: "en-US" },
     { "@type": "Person", name: "James Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
     { "@type": "Person", name: "Miriam Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
   ],

@@ -3,6 +3,17 @@ import { navigation } from "@/content/navigation";
 // Single source for names, contact details and navigation.
 // Every value marked VERIFY must be confirmed with Brown Harris Stevens before launch.
 
+// DOMAINS (decided by James and Miriam, 14 December 2026).
+// papagnoteam.com is the one public address. papagno.team redirects to it.
+// Each of them also has an individual address on a subdomain. None of these is connected
+// yet: the site stays on its protected Vercel address until launch is approved.
+export const domains = {
+  origin: "https://papagnoteam.com",
+  redirects: ["www.papagnoteam.com", "papagno.team", "www.papagno.team"],
+  individuals: { james: "james.papagnoteam.com", miriam: "miriam.papagnoteam.com" },
+  connected: false,
+} as const;
+
 export const site = {
   projectCode: "JPMP-WEB-001",
   team: "James & Miriam Papagno",

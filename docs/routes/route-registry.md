@@ -69,3 +69,14 @@ Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed
 | Rebuilt | `/buy/` | Holding page replaced by the buyer advisory page, from `content/buy.ts`. |
 | None | every other route | No route added, moved or removed. |
 | Not linked | `/properties/picks/`, `/perspectives/walk-with-us/` | Named in the copy as destinations. They do not exist, so no link is shown. |
+
+## Domains (14 December 2026)
+
+| Address | Role | Status |
+| --- | --- | --- |
+| `papagnoteam.com` | The one public address. Canonical origin. | Bought. Not connected. |
+| `www.papagnoteam.com` | Redirects to `papagnoteam.com`. | Not connected. |
+| `papagno.team`, `www.papagno.team` | Redirect to `papagnoteam.com`. | Bought. Not connected. |
+| `james.papagnoteam.com` | James, individually. | Planned. Content awaits the new addendum. |
+| `miriam.papagnoteam.com` | Miriam, individually. | Planned. Content awaits the new addendum. |
+| `james-miriam-real-estate.vercel.app` | Protected working address. | Live, sign-in protected, not indexed. |

@@ -5,7 +5,7 @@
   "description": "Buyer representation for luxury and waterfront homes in South Florida, the Florida Keys, Sanibel, Captiva, North Captiva and Useppa Island.",
   "h1": "See Beyond the Property.",
   "canonicalPath": "/buy/",
-  "productionOrigin": null,
+  "productionOrigin": "https://papagnoteam.com",
   "previewRobots": {
     "index": false,
     "follow": false
