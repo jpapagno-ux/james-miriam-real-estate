@@ -380,3 +380,70 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/* FAQ accordions (Buy and Sell). */
+.faq-list {
+  margin-top: clamp(24px, 3vw, 40px);
+  border-top: var(--border);
+  max-width: 880px;
+}
+details.faq {
+  border: 0;
+  border-bottom: var(--border);
+  padding: 0;
+  margin: 0;
+}
+details.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq summary h3 {
+  margin: 0;
+}
+details.faq summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+.faq-mark {
+  flex: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.faq-mark::before,
+.faq-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+  background: var(--navy);
+  transition: transform 0.2s ease;
+}
+.faq-mark::after {
+  transform: rotate(90deg);
+}
+details.faq[open] .faq-mark::after {
+  transform: rotate(0deg);
+}
+details.faq > p {
+  margin: 0;
+  padding: 0 40px 24px 0;
+  max-width: 68ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-mark::before,
+  .faq-mark::after {
+    transition: none;
+  }
+}

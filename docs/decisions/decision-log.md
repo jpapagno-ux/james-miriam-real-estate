@@ -159,3 +159,12 @@ Full account: `docs/sessions/CS-03-REPORT.md`.
 | CS3-02 | "barrier islands" is allowed once, in the approved Sell copy only. | Addendum I otherwise stands. |
 | CS3-03 | Seller CTAs go to `/contact/`; form, routing and preselection are gated until a lead destination exists. | |
 | CS3-04 | DA-01 is treated as accepted for preview on the strength of James's CS-03 authorization. | He was told it awaited acceptance and authorized CS-03 in reply. |
+
+## Owner decisions, evening of 14 December 2026
+
+| ID | Decision |
+| --- | --- |
+| OWN-01 | DA-01 accepted. |
+| OWN-02 | CS-02 Buy page copy confirmed. |
+| OWN-03 | The two builder-instruction sentences in the CS-03 copy stay off the page. |
+| OWN-04 | FAQs on Buy and Sell become accordions (native details elements; first question open; all answers remain in the page source). |
