@@ -29,7 +29,7 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/islanders-home/` | Islanders Home hub | Yes | Holding | 04B |
 | `/islanders-home/[guide]/` | Island guide | Yes | Planned | 04B |
 | `/our-story/` | Our Story | Yes | Holding | 02A |
-| `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Advisor profile | Yes | Planned | 02A |
+| `/james/`, `/miriam/` | Advisor profile (DA-01) | After approval | Built, in review | DA-01 |
 | `/perspectives/` | Editorial index | Yes | Holding | 05A |
 | `/perspectives/[slug]/` | Article | Yes | Planned | 05A |
 | `/case-studies/` | Case study index | Yes | Holding | 05A |
@@ -39,7 +39,7 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/tools/seller-net-proceeds/` | Calculator | Yes | **Built** | 06B |
 | `/tools/investment-return/` | Calculator | Yes | **Built** | 06B |
 | `/tools/island-ownership-cost/` | Calculator | Yes | **Built** | 06B |
-| `/contact/` | Contact | Yes | Holding | 02A |
+| `/contact/` | Contact | Yes | Built, no form yet | DA-01 |
 | `/legal/privacy/`, `/terms/`, `/accessibility/`, `/fair-housing/`, `/mls-disclosures/` | Legal | Yes | Holding, awaiting approved text | 08A |
 | `/es/` | To set | Pending D-07 | Reserved | — |
 | `/studio/` | Sanity Studio | No | Planned | 01B |
@@ -69,3 +69,14 @@ Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed
 | Rebuilt | `/buy/` | Holding page replaced by the buyer advisory page, from `content/buy.ts`. |
 | None | every other route | No route added, moved or removed. |
 | Not linked | `/properties/picks/`, `/perspectives/walk-with-us/` | Named in the copy as destinations. They do not exist, so no link is shown. |
+
+## Domains (14 December 2026)
+
+| Address | Role | Status |
+| --- | --- | --- |
+| `papagnoteam.com` | The one public address. Canonical origin. | Bought. Not connected. |
+| `www.papagnoteam.com` | Redirects to `papagnoteam.com`. | Not connected. |
+| `papagno.team`, `www.papagno.team` | Redirect to `papagnoteam.com`. | Bought. Not connected. |
+| `james.papagnoteam.com` | James, individually. | Redirect rule written (DA-01). Not connected. |
+| `miriam.papagnoteam.com` | Miriam, individually. | Redirect rule written (DA-01). Not connected. |
+| `james-miriam-real-estate.vercel.app` | Protected working address. | Live, sign-in protected, not indexed. |

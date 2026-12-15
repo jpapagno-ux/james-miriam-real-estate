@@ -35,6 +35,7 @@ describe("CS-02 buyer page content", () => {
     expect(seo.title).not.toBe(homeSeo.title);
     expect(seo.description).not.toBe(homeSeo.description);
     expect(seo.previewRobots).toEqual({ index: false, follow: false });
+    expect(seo.productionOrigin).toBe(homeSeo.productionOrigin);
   });
   it("elaborates each shared discipline without repeating its label or core line", () => {
     const ids = perspective360.disciplines.map((d) => d.id);

@@ -7,11 +7,13 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Motion } from "@/components/Motion";
-import { site } from "@/lib/site";
+import { domains, site } from "@/lib/site";
 
 const indexable = process.env.SITE_INDEXABLE === "true";
 
 export const metadata: Metadata = {
+  // Canonical and share links resolve against the production address, not a preview address.
+  metadataBase: new URL(domains.origin),
   title: {
     default: `${site.team} | ${site.descriptor} | ${site.brokerage}`,
     template: `%s | ${site.team} | ${site.brokerage}`,

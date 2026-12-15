@@ -16,6 +16,7 @@ import {
 import { home } from "@/content/home";
 import perspective360 from "@/content/perspective360.json";
 import seo from "@/content/seo/home.json";
+import { ids } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 // HOMEPAGE (CS-01). Eight editorial chapters, composed from content/home.ts.
@@ -42,14 +43,14 @@ const heroPlaces = [
 // Structured data states only what the page shows and what is verified: two people, the
 // brokerage they work with, and the places named on the page. No address, rating,
 // credential or office is asserted (HOMEPAGE-SEO-AEO.json, structuredDataPolicy).
-const brokerage = { "@type": "Organization", name: site.brokerage };
+const brokerage = { "@type": "Organization", "@id": ids.brokerage, name: site.brokerage };
 const areaServed = seo.serviceAreas.map((name) => ({ "@type": "Place", name: `${name}, Florida` }));
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", name: site.team, description: seo.description, inLanguage: "en-US" },
-    { "@type": "Person", name: "James Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
-    { "@type": "Person", name: "Miriam Papagno", worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
+    { "@type": "WebSite", "@id": ids.website, url: `${seo.productionOrigin}/`, name: site.team, description: seo.description, inLanguage: "en-US" },
+    { "@type": "Person", "@id": ids.james, url: `${seo.productionOrigin}/james/`, name: "James Papagno", telephone: site.people[0].phone, worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
+    { "@type": "Person", "@id": ids.miriam, url: `${seo.productionOrigin}/miriam/`, name: "Miriam Papagno", telephone: site.people[1].phone, worksFor: brokerage, areaServed, knowsLanguage: ["en", "es"] },
   ],
 };
 

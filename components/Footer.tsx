@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
+import { domains, legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
+import { BrokerageLogo } from "./BrokerageLogo";
 
 export function Footer() {
   return (
@@ -9,18 +10,37 @@ export function Footer() {
           <div>
             <h2>Contact</h2>
             {/* Florida advertising rules place the brokerage name next to the contact details. */}
-            <p className="brokerage">
-              {site.team}
-              <br />
-              {site.brokerage}
-            </p>
-            <p>
-              <a href={site.contact.phoneHref}>{site.contact.phone}</a>
-              <br />
-              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-              <br />
-              {site.language}
-            </p>
+            <div className="footer-lockup">
+              <BrokerageLogo />
+              <span className="footer-url">{domains.display}</span>
+            </div>
+            <ul className="footer-people">
+              {site.people.map((p) => (
+                <li key={p.key}>
+                  <Link href={domains.agentPaths[p.key]} className="footer-name">
+                    {p.name}
+                  </Link>
+                  <a href={p.phoneHref}>{p.phone}</a>
+                  <a href={`mailto:${p.email}`}>{p.email}</a>
+                  {p.language ? <span lang="es">{p.language}</span> : null}
+                  {p.nmls ? <span>NMLS ID {p.nmls}</span> : null}
+                </li>
+              ))}
+            </ul>
+            <h3 className="footer-sub">{site.brokerage} offices</h3>
+            <ul className="footer-offices">
+              {site.offices.map((o) => (
+                <li key={o.key}>
+                  <address>
+                    <span className="footer-office">{o.name}</span>
+                    {o.lines.map((l) => (
+                      <span key={l}>{l}</span>
+                    ))}
+                  </address>
+                  {o.phoneHref ? <a href={o.phoneHref}>{o.phone}</a> : null}
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h2>Explore</h2>

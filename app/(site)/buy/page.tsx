@@ -26,6 +26,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebPage",
+      url: `${seo.productionOrigin}${seo.canonicalPath}`,
       name: seo.title,
       description: seo.description,
       inLanguage: "en-US",
@@ -37,8 +38,8 @@ const structuredData = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-        { "@type": "ListItem", position: 2, name: "Buy", item: seo.canonicalPath },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${seo.productionOrigin}/` },
+        { "@type": "ListItem", position: 2, name: "Buy", item: `${seo.productionOrigin}${seo.canonicalPath}` },
       ],
     },
   ],

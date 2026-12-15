@@ -6,7 +6,7 @@ import { navigation } from "@/content/navigation";
 import perspective360 from "@/content/perspective360.json";
 import seo from "@/content/seo/home.json";
 import { communities, regions } from "@/lib/places";
-import { pendingSections } from "@/lib/site";
+import { domains, pendingSections, site } from "@/lib/site";
 import { areas } from "@/lib/areas";
 import { schemaTypeNames, schemaTypes } from "@/sanity/schemaTypes";
 
@@ -108,5 +108,42 @@ describe("Sanity schema foundation", () => {
   });
   it("gives every document a publication state", () => {
     for (const t of schemaTypes.filter((t) => t.type === "document" && !["siteSettings", "navigation"].includes(t.name))) expect(t.fields.map((f) => f.name), t.name).toContain("publicationState");
+  });
+});
+
+describe("domains", () => {
+  it("uses papagnoteam.com as the one production address", () => {
+    expect(domains.origin).toBe("https://papagnoteam.com");
+    expect(seo.productionOrigin).toBe(domains.origin);
+    expect(domains.redirects).toContain("papagno.team");
+    expect(Object.values(domains.individuals)).toEqual(["james.papagnoteam.com", "miriam.papagnoteam.com"]);
+  });
+  it("is not marked connected until launch is approved", () => {
+    expect(domains.connected).toBe(false);
+  });
+});
+
+describe("contact details and brokerage logo", () => {
+  it("lists James and Miriam with the details supplied", () => {
+    expect(site.people.map((p) => [p.name, p.phone, p.email])).toEqual([
+      ["James Papagno", "561.479.6355", "jpapagno@bhsusa.com"],
+      ["Miriam Papagno", "305.803.2323", "mgilmore@bhsusa.com"],
+    ]);
+    for (const p of site.people) expect(p.phoneHref).toBe("tel:+1" + p.phone.replace(/\D/g, ""));
+    expect(site.people[1]!.language).toBe("Se habla español");
+  });
+  it("shows an NMLS ID only where one was supplied, and no mortgage company name", () => {
+    expect(site.people.map((p) => p.nmls)).toEqual(["461234", null]);
+    for (const dir of ["app", "components", "content", "lib"]) {
+      const walk = (d: string): string[] => require("node:fs").readdirSync(d, { withFileTypes: true }).flatMap((e: { name: string; isDirectory: () => boolean }) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+      for (const f of walk(path.join(root, dir))) expect(readFileSync(f, "utf8"), f).not.toMatch(/True Mortgage/i);
+    }
+  });
+  it("lists the South Miami and South Pointe offices", () => {
+    expect(site.offices.map((o) => o.lines.join(", "))).toEqual(["7500 Red Road, Suite A, South Miami, FL 33143", "40 South Pointe Drive, Suite 110, Miami Beach, FL 33139"]);
+  });
+  it("shows the web address as supplied and has the logo file", () => {
+    expect(domains.display).toBe("www.PapagnoTeam.com");
+    expect(existsSync(path.join(root, "public/brand/brown-harris-stevens-mark.png"))).toBe(true);
   });
 });
