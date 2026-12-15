@@ -13,7 +13,9 @@ export const domains = {
   individuals: { james: "james.papagnoteam.com", miriam: "miriam.papagnoteam.com" },
   // DA-01 §2: each personal address is a marketing entrance that redirects to a page on the
   // one site. It is not a separate site and is never a canonical address.
-  agentPaths: { james: "/james/", miriam: "/miriam/" },
+  agentPaths: { james: "/our-story/james-papagno/", miriam: "/our-story/miriam-papagno/" },
+  // Short addresses kept as permanent redirects to the profile pages (CS-04 route reconciliation).
+  agentAliases: { james: "/james", miriam: "/miriam" },
   display: "www.PapagnoTeam.com", // as shown beneath the brokerage logo
   connected: false,
 } as const;
@@ -51,11 +53,9 @@ export const site = {
   language: "Se habla español",
 } as const;
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { _key: string; label: string; href: string };
 
 // Navigation is editorial content: it lives in content/navigation.ts (Addendum G, Sitemap V2.0).
-export const primaryNav: NavItem[] = navigation.primary;
-export const secondaryNav: NavItem[] = navigation.secondary;
 export const letsTalk: NavItem = navigation.cta;
 
 // Sections that exist in the route registry but are not built yet.
@@ -64,21 +64,9 @@ export const pendingSections: Record<string, { title: string; summary: string }>
     title: "What’s Your Next Move?",
     summary: "Life changes. So do your real estate needs. Staying, selling, buying, building or relocating.",
   },
-  properties: {
-    title: "Properties",
-    summary: "Two separate property searches, South Florida and the Florida Keys, and hand-chosen Gulf Coast island homes.",
-  },
-  places: {
-    title: "Places",
-    summary: "South Florida, the Florida Keys and the Gulf Coast islands, from people who have lived there.",
-  },
   "islanders-home": {
     title: "The Islanders Home™",
     summary: "Island living first: daily life, access, boating, building and ownership. Then properties.",
-  },
-  "our-story": {
-    title: "Our Story",
-    summary: "Fort Lauderdale, South Miami, Pinecrest, Summerland Key, Useppa Island and North Captiva.",
   },
   perspectives: {
     title: "Perspectives",
@@ -96,4 +84,15 @@ export const legalPages: Record<string, string> = {
   accessibility: "Accessibility",
   "fair-housing": "Fair Housing",
   "mls-disclosures": "MLS Disclosures",
+};
+
+// Menus list only pages that are built. A section still on a holding page stays out of every
+// menu until it is built (launch clearance); it returns automatically when it leaves
+// pendingSections.
+const menuReady = (item: NavItem) => !(item.href.split("/").filter(Boolean).join("/") in pendingSections);
+export const primaryNav: NavItem[] = navigation.primary.filter(menuReady);
+export const secondaryNav: NavItem[] = navigation.secondary.filter(menuReady);
+export const indexPages = {
+  properties: { title: "Properties", summary: "Two separate property searches, South Florida and the Florida Keys, and hand-chosen Gulf Coast island homes." },
+  places: { title: "Places", summary: "South Florida, the Florida Keys and the Gulf Coast islands, from people who have lived there." },
 };

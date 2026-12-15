@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { showDemo } from "@/lib/release";
 import type { AdvisoryBuy, Discipline, Faq } from "@/content/types";
 import { Slot } from "@/components/Slot";
 
@@ -179,7 +180,7 @@ export function CloserLookBand({ content }: { content: AdvisoryBuy["closerLook"]
             </div>
           ))}
         </div>
-        <p className="preview-note">{content.previewNote}</p>
+        {showDemo ? <p className="preview-note">{content.previewNote}</p> : null}
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ export function CouplePhoto({
   const v = variants[variant];
   const exists = fs.existsSync(path.join(process.cwd(), "public", "images", "people", v.file));
   if (!exists) {
-    return <Slot tone="sand" brief="James & Miriam Papagno, the supplied photograph" className={className} />;
+    return <Slot tone="sand" brief="James & Miriam Papagno, the supplied photograph" className={className} essential />;
   }
   return (
     <Image

@@ -46,18 +46,27 @@ export function AreaProperties({
         <AreaTag area={id} />
         <h1>{area.name} Properties</h1>
         <p className="lede">{intro}</p>
-        <p className="notice">{notice}</p>
+        {listings.length === 0 ? (
+          // Nothing to show until a listing source is connected and approved (launch clearance).
+          <p className="notice">
+            Listings for {area.name} are not shown here yet. Call or email us and we will send you what is currently available.
+          </p>
+        ) : (
+          <>
+            <p className="notice">{notice}</p>
 
-        {pins.length ? <PropertyMap area={area} pins={pins} /> : null}
+            {pins.length ? <PropertyMap area={area} pins={pins} /> : null}
 
-        <h2 className="pcard-heading">
-          {listings.length} {listings.length === 1 ? "property" : "properties"}
-        </h2>
-        <div className="pcard-grid">
-          {listings.map((l) => (
-            <PropertyCard key={l.listingId} listing={l} href={href(l)} />
-          ))}
-        </div>
+            <h2 className="pcard-heading">
+              {listings.length} {listings.length === 1 ? "property" : "properties"}
+            </h2>
+            <div className="pcard-grid">
+              {listings.map((l) => (
+                <PropertyCard key={l.listingId} listing={l} href={href(l)} />
+              ))}
+            </div>
+          </>
+        )}
         {listings.some((l) => l.isExample) ? <ExampleBanner /> : null}
         {listings.some((l) => l.isSample) ? <SampleBanner /> : null}
         {disclaimers.map((d) => (

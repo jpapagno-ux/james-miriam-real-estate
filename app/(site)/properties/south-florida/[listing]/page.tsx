@@ -4,12 +4,14 @@ import { PropertyDetail } from "@/components/Property";
 import { findByParam, listingParam } from "@/lib/idx/shared/types";
 import { exampleAttribution, exampleListings } from "@/lib/idx/south-florida/examples";
 import { sampleAttribution, sampleListings } from "@/lib/idx/south-florida/sample";
+import { showDemo } from "@/lib/release";
 
 // South Florida properties. This file imports only the South Florida source.
 
 type Params = { listing: string };
 
-const all = [...exampleListings, ...sampleListings];
+// Example and sample listings are for private review only (launch clearance).
+const all = showDemo ? [...exampleListings, ...sampleListings] : [];
 
 export const dynamicParams = false;
 

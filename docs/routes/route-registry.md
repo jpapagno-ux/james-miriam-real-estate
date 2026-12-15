@@ -28,8 +28,9 @@ The whole site is noindex until launch is approved. The Index column is the rule
 | `/places/[region]/[community]/` (15 communities) | Community | Yes | Holding | 04A |
 | `/islanders-home/` | Islanders Home hub | Yes | Holding | 04B |
 | `/islanders-home/[guide]/` | Island guide | Yes | Planned | 04B |
-| `/our-story/` | Our Story | Yes | Holding | 02A |
-| `/james/`, `/miriam/` | Advisor profile (DA-01) | After approval | Built, in review | DA-01 |
+| `/our-story/` | Our Story | After approval | Built, in review | CS-04 |
+| `/our-story/james-papagno/`, `/our-story/miriam-papagno/` | Advisor profile | After approval | Built, in review | CS-04 |
+| `/james`, `/miriam` | Redirect to the profile | No | Redirect | CS-04 |
 | `/perspectives/` | Editorial index | Yes | Holding | 05A |
 | `/perspectives/[slug]/` | Article | Yes | Planned | 05A |
 | `/case-studies/` | Case study index | Yes | Holding | 05A |

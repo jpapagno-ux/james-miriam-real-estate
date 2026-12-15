@@ -103,3 +103,28 @@ export type AdvisorySell = {
   // They are recorded, not displayed, and are flagged for the owner (CS-03 report).
   withheld: { sentence: string; reason: string }[];
 };
+
+export type GatedCta = { _key: string; label: string; href: string | null };
+export type BrandStory = {
+  _id: "brand-story";
+  _type: "brandStory";
+  canonicalPath: "/our-story/";
+  publicationState: PublicationState;
+  copySource: string;
+  reviewedAt: string | null;
+  hero: { heading: string; subheading: string; body: string[]; ctas: Cta[]; media: MediaBrief };
+  perspectives: { _key: "two-perspectives"; heading: string; body: string[]; ctas: GatedCta[] };
+  journey: {
+    _key: "journey";
+    heading: string;
+    body: string[];
+    // Places and relationships exactly as the copy states them. No dates: none were supplied.
+    entries: { _key: string; place: string; relationship: string; href: string | null }[];
+    ctas: GatedCta[];
+  };
+  perspective360: { eyebrow: string; heading: string; body: string[]; selectorLegend: string };
+  connects: { _key: "connects"; heading: string; body: string[]; ctas: GatedCta[] };
+  lifeChanges: { _key: "life-changes"; heading: string; body: string[]; ctas: GatedCta[] };
+  consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta };
+  withheld: { sentence: string; reason: string }[];
+};

@@ -4,10 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navigation } from "@/content/navigation";
-import { domains, letsTalk, secondaryNav, site } from "@/lib/site";
+import { domains, letsTalk, pendingSections, primaryNav, secondaryNav, site } from "@/lib/site";
 import { BrokerageLogo } from "./BrokerageLogo";
 import { communitiesIn, regions } from "@/lib/places";
 import { Slot } from "./Slot";
+
+// The Islanders Home is promoted in the menus only once its page is built.
+const islandersReady = !("islanders-home" in pendingSections);
 
 type MenuKey = "properties" | "places";
 
@@ -48,13 +51,15 @@ function PropertiesPanel() {
 function PlacesPanel() {
   const feature = navigation.islandersFeature;
   return (
-    <div className="mega-grid mega-places">
-      <Link href={feature.href} className="mega-feature">
-        <Slot tone="espresso" brief="Island shoreline from the water" quiet />
-        <span className="mega-kicker">{feature.kicker}</span>
-        <span className="mega-title">{feature.title}</span>
-        <span className="mega-sub">{feature.summary}</span>
-      </Link>
+    <div className={`mega-grid mega-places${islandersReady ? "" : " mega-places-plain"}`}>
+      {islandersReady ? (
+        <Link href={feature.href} className="mega-feature">
+          <Slot tone="espresso" brief="Island shoreline from the water" quiet />
+          <span className="mega-kicker">{feature.kicker}</span>
+          <span className="mega-title">{feature.title}</span>
+          <span className="mega-sub">{feature.summary}</span>
+        </Link>
+      ) : null}
       {regions.map((r) => (
         <div key={r.slug} className="mega-col">
           <Link href={`/places/${r.slug}/`} className="mega-title">
@@ -159,7 +164,7 @@ export function Header() {
 
         <nav aria-label="Primary" className="primary-nav">
           <ul className="nav">
-            {navigation.primary.map((item) => {
+            {primaryNav.map((item) => {
               const key = item._key;
               if (!isMenu(key))
                 return (
@@ -230,7 +235,7 @@ export function Header() {
         </div>
         <nav aria-label="Mobile" className="sheet-nav">
           <ul>
-            {navigation.primary.map((item) => {
+            {primaryNav.map((item) => {
               if (item._key === "properties")
                 return (
                   <li key={item._key}>
@@ -256,9 +261,11 @@ export function Header() {
                     <details>
                       <summary>Places</summary>
                       <ul>
-                        <li>
-                          <Link href={navigation.islandersFeature.href}>{navigation.islandersFeature.kicker}</Link>
-                        </li>
+                        {islandersReady ? (
+                          <li>
+                            <Link href={navigation.islandersFeature.href}>{navigation.islandersFeature.kicker}</Link>
+                          </li>
+                        ) : null}
                         {regions.map((r) => (
                           <li key={r.slug}>
                             <Link href={`/places/${r.slug}/`}>{r.name}</Link>

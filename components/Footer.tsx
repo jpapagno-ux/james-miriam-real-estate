@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { showDemo } from "@/lib/release";
 import { domains, legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
 import { BrokerageLogo } from "./BrokerageLogo";
 
@@ -73,10 +74,14 @@ export function Footer() {
             Equal Housing Opportunity. We support the Fair Housing Act and equal opportunity in housing for every
             person.
           </p>
-          <p>
-            Brokerage licence lines, the Brown Harris Stevens disclaimer and MLS disclosures will appear here once
-            supplied and approved by the brokerage.
-          </p>
+          {/* The brokerage disclosure text has not been supplied. The reminder shows in private
+              review only; the public build must not launch without the real text (clearance list). */}
+          {showDemo ? (
+            <p>
+              Brokerage licence lines, the Brown Harris Stevens disclaimer and MLS disclosures will appear here once
+              supplied and approved by the brokerage.
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>
