@@ -180,3 +180,17 @@ Full account: `docs/sessions/CS-04-REPORT.md`. Owner accepted CS-03 and the PC-0
 | CS4-03 | A link to a page that is not built is hidden (`lib/routes.ts`). | Applies to CS-04 CTAs and to every menu. |
 | LC-01 | Demonstration content is off unless `NEXT_PUBLIC_SHOW_DEMO=true`. | Example and sample listings, preview notes, placeholder captions, footer reminder. |
 | LC-02 | `/properties/` and `/places/` are real index pages. | |
+
+## Public launch (15 December 2026)
+
+Instructed by James in conversation on 15 December 2026: "Yes we are good to go remove the sign in and allow search indexing". He reports Brown Harris Stevens approval.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| LAUNCH-01 | Search indexing is allowed in production: `SITE_INDEXABLE=true`, production environment only. | Previews stay noindex. Pages in review keep their own noindex: Our Story, both profiles, the area pages, legal pages. |
+| LAUNCH-02 | Vercel sign-in is removed from the production site and kept on previews and deployment addresses. | Setting: `prod_deployment_urls_and_all_previews`. |
+| LAUNCH-03 | papagnoteam.com, www, james, miriam, papagno.team and www.papagno.team are attached to the Vercel project. | DNS is entered by James at GoDaddy. Until it is, the public address is the Vercel production address. |
+
+Known gaps at launch, accepted by the owner and tracked on the follow-up board: legal pages carry no approved text; the footer carries no brokerage disclosure text; Our Story narratives await approval; hero panels have no photographs; no enquiry form; no live listings.
+
+Rollback: set Vercel Authentication back to all deployments and remove `SITE_INDEXABLE`, then redeploy.
