@@ -58,7 +58,6 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
-          <p className="notice">Preview note: the enquiry form is being built. Until then, please call or email.</p>
         </div>
       </section>
       <section className="section agent-band" aria-labelledby="offices-title">

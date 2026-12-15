@@ -168,3 +168,15 @@ Full account: `docs/sessions/CS-03-REPORT.md`.
 | OWN-02 | CS-02 Buy page copy confirmed. |
 | OWN-03 | The two builder-instruction sentences in the CS-03 copy stay off the page. |
 | OWN-04 | FAQs on Buy and Sell become accordions (native details elements; first question open; all answers remain in the page source). |
+
+## CS-04 and LC-01 (14 December 2026)
+
+Full account: `docs/sessions/CS-04-REPORT.md`. Owner accepted CS-03 and the PC-00A plan and authorized the launch clearance build.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS4-01 | Advisor profiles live at `/our-story/james-papagno/` and `/our-story/miriam-papagno/`; `/james`, `/miriam` and the personal hosts redirect there. | Supersedes DA-01's `/james/` and `/miriam/` as page addresses. |
+| CS4-02 | Our Story and both profiles are in review until James and Miriam approve their own narratives. | Noindex, out of the sitemap. |
+| CS4-03 | A link to a page that is not built is hidden (`lib/routes.ts`). | Applies to CS-04 CTAs and to every menu. |
+| LC-01 | Demonstration content is off unless `NEXT_PUBLIC_SHOW_DEMO=true`. | Example and sample listings, preview notes, placeholder captions, footer reminder. |
+| LC-02 | `/properties/` and `/places/` are real index pages. | |

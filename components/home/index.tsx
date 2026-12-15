@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { showDemo } from "@/lib/release";
 import type { Discipline, Homepage } from "@/content/types";
 import { AreaTag, areaStyle } from "@/components/AreaTag";
 import { CouplePhoto } from "@/components/CouplePhoto";
@@ -33,6 +34,8 @@ function DirectAnswer({ item, level = 3 }: { item: { question: string; answer: s
 }
 
 function PreviewNote({ children }: { children: React.ReactNode }) {
+  // Private-review wording never appears in the public build (launch clearance).
+  if (!showDemo) return null;
   return <p className="preview-note">{children}</p>;
 }
 
@@ -108,7 +111,13 @@ export function EditorialHero({
 /* 02 — The six disciplines with a buyer / seller selector.
    The selector is two radio buttons and CSS, so it needs no JavaScript and no animation.
    Both explanations are always in the page; a browser without :has() simply shows both. */
-export function Perspective360({ content, disciplines }: { content: Homepage["perspective"]; disciplines: Discipline[] }) {
+export function Perspective360({
+  content,
+  disciplines,
+}: {
+  content: Pick<Homepage["perspective"], "eyebrow" | "heading" | "body" | "selectorLegend">;
+  disciplines: Discipline[];
+}) {
   return (
     <section className="why p360" aria-labelledby="p360-title">
       <div className="wrap why-grid">
@@ -116,9 +125,11 @@ export function Perspective360({ content, disciplines }: { content: Homepage["pe
           <CouplePhoto variant="portrait" sizes="(max-width: 1023px) 100vw, 42vw" className="why-photo" />
         </figure>
         <div className="why-story">
-          <p className="eyebrow ruled" data-reveal>
-            {content.eyebrow}
-          </p>
+          {content.eyebrow !== content.heading ? (
+            <p className="eyebrow ruled" data-reveal>
+              {content.eyebrow}
+            </p>
+          ) : null}
           <h2 id="p360-title" data-reveal>
             {content.heading}
           </h2>

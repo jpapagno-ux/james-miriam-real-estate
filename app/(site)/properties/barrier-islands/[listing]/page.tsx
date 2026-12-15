@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { PropertyDetail } from "@/components/Property";
 import { findByParam, listingParam } from "@/lib/idx/shared/types";
 import { exampleAttribution, exampleListings } from "@/lib/curated/barrier-islands/examples";
+import { showDemo } from "@/lib/release";
 
 // Florida Gulf Coast Islands properties. There is no listing feed for these islands: properties are
 // entered by hand with a recorded permission. This file imports only the curated source.
 
 type Params = { listing: string };
 
-const all = [...exampleListings];
+// Example and sample listings are for private review only (launch clearance).
+const all = showDemo ? [...exampleListings] : [];
 
 export const dynamicParams = false;
 

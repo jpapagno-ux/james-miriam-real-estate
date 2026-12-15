@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { agentList } from "@/content/agents";
+import { ourStory } from "@/content/ourStory";
 import { tools } from "@/lib/calculators/definitions";
 import { domains } from "@/lib/site";
 
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact/",
     "/tools/",
     ...tools.map((t) => `/tools/${t.slug}/`),
+    ...(ourStory.publicationState === "approved" ? [ourStory.canonicalPath] : []),
     ...agentList.filter((a) => a.publicationState === "approved").map((a) => a.path),
   ];
   return paths.map((p) => ({ url: `${domains.origin}${p}` }));

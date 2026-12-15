@@ -14,8 +14,11 @@ const nextConfig: NextConfig = {
     const origin = "https://papagnoteam.com";
     const host = (value: string) => [{ type: "host" as const, value }];
     return [
-      { source: "/:path*", has: host("james.papagnoteam.com"), destination: `${origin}/james/`, permanent: true },
-      { source: "/:path*", has: host("miriam.papagnoteam.com"), destination: `${origin}/miriam/`, permanent: true },
+      // Short advisor addresses from DA-01 now lead to the Our Story profile pages (CS-04).
+      { source: "/james", destination: "/our-story/james-papagno/", permanent: true },
+      { source: "/miriam", destination: "/our-story/miriam-papagno/", permanent: true },
+      { source: "/:path*", has: host("james.papagnoteam.com"), destination: `${origin}/our-story/james-papagno/`, permanent: true },
+      { source: "/:path*", has: host("miriam.papagnoteam.com"), destination: `${origin}/our-story/miriam-papagno/`, permanent: true },
       // Whole-site hosts keep the path. At launch the same redirect is also set on the domain
       // in Vercel, which keeps the closing slash; this rule is the backstop.
       ...["www.papagnoteam.com", "papagno.team", "www.papagno.team"].map((h) => ({ source: "/:path*", has: host(h), destination: `${origin}/:path*`, permanent: true })),

@@ -13,11 +13,12 @@ const root = path.resolve(__dirname, "..");
 describe("DA-01 domain architecture", () => {
   it("redirects every other host to a fixed target on the one canonical address", async () => {
     const rules = await nextConfig.redirects!();
-    const byHost = Object.fromEntries(rules.map((r) => [(r.has![0] as { value: string }).value, r]));
-    expect(byHost["james.papagnoteam.com"]!.destination).toBe("https://papagnoteam.com/james/");
-    expect(byHost["miriam.papagnoteam.com"]!.destination).toBe("https://papagnoteam.com/miriam/");
+    const hosted = rules.filter((r) => r.has);
+    const byHost = Object.fromEntries(hosted.map((r) => [(r.has![0] as { value: string }).value, r]));
+    expect(byHost["james.papagnoteam.com"]!.destination).toBe("https://papagnoteam.com/our-story/james-papagno/");
+    expect(byHost["miriam.papagnoteam.com"]!.destination).toBe("https://papagnoteam.com/our-story/miriam-papagno/");
     expect(byHost["www.papagnoteam.com"]!.destination).toBe("https://papagnoteam.com/:path*");
-    for (const r of rules) {
+    for (const r of hosted) {
       expect(r.permanent).toBe(true);
       expect(r.destination.startsWith("https://papagnoteam.com/")).toBe(true);
       expect((r.has![0] as { value: string }).value).not.toBe("papagnoteam.com"); // no loop
@@ -38,14 +39,13 @@ describe("DA-01 domain architecture", () => {
 describe("DA-01 advisors", () => {
   it("has a page for each advisor and publishes nothing that was not supplied", () => {
     for (const a of agentList) {
-      expect(existsSync(path.join(root, "app/(site)", a.key, "page.tsx"))).toBe(true);
-      expect(a.biography).toBeNull();
+      expect(existsSync(path.join(root, "app/(site)/our-story", `${a.key}-papagno`, "page.tsx"))).toBe(true);
       expect(a.appointmentUrl).toBeNull();
       expect(a.publicationState).toBe("inReview");
     }
     expect(agents.miriam.focus.status).toBe("proposed");
-    expect(agents.miriam.lending).toBeNull();
-    expect(agents.james.lending!.nmls).toBe("461234");
+    expect(agents.miriam.nmls).toBeNull();
+    expect(agents.james.nmls).toBe("461234");
   });
   it("uses the same identifiers for each person on every page", () => {
     const graph = agentStructuredData(agents.james)["@graph"] as Record<string, unknown>[];

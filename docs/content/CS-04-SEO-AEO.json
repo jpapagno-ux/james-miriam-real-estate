@@ -1,0 +1,76 @@
+{
+  "status": "proposed_pending_owner_approval",
+  "pages": [
+    {
+      "route": "/our-story/",
+      "title": "About James & Miriam Papagno | Florida Real Estate",
+      "description": "Meet James and Miriam Papagno of Brown Harris Stevens. Discover their real estate perspective across South Florida, the Keys and Gulf Coast islands.",
+      "h1": "Experience Changes Your Perspective.",
+      "intent": "agent team credibility and local expertise",
+      "schema": [
+        "AboutPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/our-story/james-papagno/",
+      "title": "James Papagno | Florida Real Estate & Capital Perspective",
+      "description": "Explore James Papagno’s 36 years of experience across real estate, lending, construction financing, development and asset strategy.",
+      "h1": "James Papagno",
+      "intent": "named agent professional experience",
+      "schema": [
+        "ProfilePage",
+        "Person",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/our-story/miriam-papagno/",
+      "title": "Miriam Papagno | Florida Real Estate & Lifestyle",
+      "description": "Meet Miriam Papagno and explore her perspective on homes, design, livability and Florida island ownership with Brown Harris Stevens.",
+      "h1": "Miriam Papagno",
+      "intent": "named agent and lifestyle perspective",
+      "schema": [
+        "ProfilePage",
+        "Person",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "geography": [
+    "Miami",
+    "South Miami",
+    "Pinecrest",
+    "Fort Lauderdale",
+    "Florida Keys",
+    "Summerland Key",
+    "Sanibel Island",
+    "Captiva Island",
+    "North Captiva Island",
+    "Useppa Island"
+  ],
+  "aeo": [
+    {
+      "q": "Who are James and Miriam Papagno?",
+      "a": "James and Miriam Papagno bring professional real estate experience and firsthand Florida ownership perspectives to buyer and seller representation through Brown Harris Stevens, subject to current affiliation verification."
+    },
+    {
+      "q": "What is James Papagno’s professional background?",
+      "a": "James brings 36 years of experience across real estate, mortgage lending, construction financing, development, asset management and sales."
+    },
+    {
+      "q": "What is Miriam Papagno’s perspective?",
+      "a": "Miriam focuses on design, layout, livability and how a property fits the buyer’s stated lifestyle priorities."
+    },
+    {
+      "q": "Which Florida islands do they know firsthand?",
+      "a": "Their shared journey includes living on Summerland Key, more than six years with a second home on Useppa Island and building on North Captiva Island."
+    }
+  ],
+  "technical": [
+    "Render approved answers naturally in visible copy; do not publish internal verification notes.",
+    "Use verified Person IDs and brokerage relationship; no invented sameAs links or credentials.",
+    "Use confirmed canonical origin, protected preview noindex, unique metadata, internal links and sitemap only for approved public pages.",
+    "Search intents are editorial hypotheses, not measured keyword data."
+  ]
+}

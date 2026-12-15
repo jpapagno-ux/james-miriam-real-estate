@@ -9,8 +9,8 @@ export const ids = {
   website: `${o}/#website`,
   team: `${o}/#team`,
   brokerage: `${o}/#brokerage`,
-  james: `${o}/james/#person`,
-  miriam: `${o}/miriam/#person`,
+  james: `${o}/our-story/james-papagno/#person`,
+  miriam: `${o}/our-story/miriam-papagno/#person`,
 } as const;
 
 export const brokerageNode = { "@type": "Organization", "@id": ids.brokerage, name: site.brokerage };

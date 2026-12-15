@@ -1151,3 +1151,18 @@ a.footer-name:hover {
     line-height: 1.3;
   }
 }
+
+/* Places menu without the Islanders Home feature (shown again once that page is built). */
+@media (min-width: 1024px) {
+  .mega-places-plain {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* A photo frame with no photo yet takes no space (launch clearance). */
+figure:empty {
+  display: none;
+}
+.why-grid:has(> .why-figure:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
