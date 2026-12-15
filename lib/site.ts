@@ -60,10 +60,6 @@ export const letsTalk: NavItem = navigation.cta;
 
 // Sections that exist in the route registry but are not built yet.
 export const pendingSections: Record<string, { title: string; summary: string }> = {
-  sell: {
-    title: "Sell",
-    summary: "Seller strategy from advisors who have also sat on the buyer’s and the lender’s side of the table.",
-  },
   "next-move": {
     title: "What’s Your Next Move?",
     summary: "Life changes. So do your real estate needs. Staying, selling, buying, building or relocating.",

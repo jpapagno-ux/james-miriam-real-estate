@@ -148,3 +148,23 @@ Full account: `docs/sessions/DA-01-REPORT.md`.
 | DA-04 | The approved brand statement is kept; "Two Perspectives. One Commitment." is not used. | Owner decision open. |
 | DA-05 | Miriam's email is mgilmore@bhsusa.com. | Confirmed by James. |
 | DA-06 | Advisor pages stay out of search and the sitemap until their content is approved. | `publicationState` in `content/agents.ts`. |
+
+## CS-03 (14 December 2026)
+
+Full account: `docs/sessions/CS-03-REPORT.md`.
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS3-01 | The Sell page shows the owner-approved copy verbatim; a test compares it with the source both ways. | Two builder-instruction sentences are withheld and flagged. |
+| CS3-02 | "barrier islands" is allowed once, in the approved Sell copy only. | Addendum I otherwise stands. |
+| CS3-03 | Seller CTAs go to `/contact/`; form, routing and preselection are gated until a lead destination exists. | |
+| CS3-04 | DA-01 is treated as accepted for preview on the strength of James's CS-03 authorization. | He was told it awaited acceptance and authorized CS-03 in reply. |
+
+## Owner decisions, evening of 14 December 2026
+
+| ID | Decision |
+| --- | --- |
+| OWN-01 | DA-01 accepted. |
+| OWN-02 | CS-02 Buy page copy confirmed. |
+| OWN-03 | The two builder-instruction sentences in the CS-03 copy stay off the page. |
+| OWN-04 | FAQs on Buy and Sell become accordions (native details elements; first question open; all answers remain in the page source). |

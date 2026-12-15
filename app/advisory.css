@@ -324,3 +324,126 @@
 .explorer-head .lede {
   max-width: var(--measure);
 }
+
+/* Sell page (CS-03). Existing tokens only. */
+.sell-ivory {
+  background: var(--ivory);
+}
+.sell-cards {
+  list-style: none;
+  margin: 32px 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.sell-cards li {
+  border: var(--border);
+  background: var(--paper);
+  padding: 28px;
+}
+.sell-cards h3 {
+  margin: 0 0 10px;
+}
+.sell-cards p {
+  margin: 0;
+}
+.sell-cards p::first-letter {
+  text-transform: uppercase;
+}
+.process-steps p::first-letter {
+  text-transform: uppercase;
+}
+.sell-guides {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sell-secondary {
+  background: var(--navy);
+  color: var(--ivory);
+  padding: 0 0 64px;
+  margin-top: -1px;
+}
+.sell-secondary a {
+  color: var(--ivory);
+}
+@media (min-width: 900px) {
+  .sell-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* Six selling steps sit on one row on wide screens (the buying process has five). */
+@media (min-width: 900px) {
+  .process-steps:has(> li:nth-child(6)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* FAQ accordions (Buy and Sell). */
+.faq-list {
+  margin-top: clamp(24px, 3vw, 40px);
+  border-top: var(--border);
+  max-width: 880px;
+}
+details.faq {
+  border: 0;
+  border-bottom: var(--border);
+  padding: 0;
+  margin: 0;
+}
+details.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq summary h3 {
+  margin: 0;
+}
+details.faq summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+.faq-mark {
+  flex: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.faq-mark::before,
+.faq-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+  background: var(--navy);
+  transition: transform 0.2s ease;
+}
+.faq-mark::after {
+  transform: rotate(90deg);
+}
+details.faq[open] .faq-mark::after {
+  transform: rotate(0deg);
+}
+details.faq > p {
+  margin: 0;
+  padding: 0 40px 24px 0;
+  max-width: 68ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-mark::before,
+  .faq-mark::after {
+    transition: none;
+  }
+}

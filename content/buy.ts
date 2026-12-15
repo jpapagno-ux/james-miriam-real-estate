@@ -1,7 +1,7 @@
 import type { AdvisoryBuy } from "./types";
 
 // WHY BUY WITH US. Source: CS-02 BUY-PAGE.md, 13 December 2026: "proposed copy for approval".
-// The wording is not edited here. It is in review, not approved, so publicationState says so.
+// The wording is not edited here. James confirmed the copy on 14 December 2026.
 // Temporary local fallback: this file is the single editorial source for /buy/ until Sanity
 // is connected, when it becomes the advisoryPage document "advisory-buy" and is deleted
 // (docs/content/sanity-migration.md).
@@ -11,9 +11,9 @@ export const buy: AdvisoryBuy = {
   _type: "advisoryPage",
   slug: "buy",
   canonicalPath: "/buy/",
-  publicationState: "inReview",
-  copySource: "CS-02 BUY-PAGE.md, proposed copy for approval, 13 December 2026",
-  reviewedAt: null,
+  publicationState: "approved",
+  copySource: "CS-02 BUY-PAGE.md, confirmed by James on 14 December 2026",
+  reviewedAt: "2026-12-14",
 
   hero: {
     heading: "See Beyond the Property.",

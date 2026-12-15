@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "route": "/sell/",
+  "title": "Sell Your Florida Home | James & Miriam Papagno",
+  "description": "Explore a thoughtful approach to selling your Florida home, from pricing and preparation to marketing and estimated net proceeds.",
+  "h1": "See Beyond the Sale.",
+  "canonicalPath": "/sell/",
+  "productionOrigin": "https://papagnoteam.com",
+  "previewRobots": {
+    "index": false,
+    "follow": false
+  },
+  "schemaTypes": [
+    "WebPage",
+    "Service",
+    "BreadcrumbList"
+  ],
+  "source": "CS-03 SEO-AEO.json, 14 December 2026"
+}

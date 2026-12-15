@@ -22,11 +22,11 @@ const routeExists = (href: string) => {
 };
 
 describe("CS-02 buyer page content", () => {
-  it("is one stable advisoryPage record, in review until the copy is approved", () => {
+  it("is one stable advisoryPage record, with the copy confirmed by the owner", () => {
     expect(buy._id).toBe("advisory-buy");
     expect(buy._type).toBe("advisoryPage");
     expect(buy.canonicalPath).toBe("/buy/");
-    expect(buy.publicationState).toBe("inReview");
+    expect(buy.publicationState).toBe("approved");
   });
   it("has the approved H1 and unique metadata", () => {
     expect(buy.hero.heading).toBe(seo.h1);

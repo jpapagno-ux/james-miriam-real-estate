@@ -192,12 +192,18 @@ export function FaqList({ heading, items }: { heading: string; items: Faq[] }) {
         <h2 id="faqs-title" data-reveal>
           {heading}
         </h2>
-        <div className="faqs-grid">
-          {items.map((f) => (
-            <div key={f._key} id={`faq-${f._key}`} className="faq" data-reveal>
-              <h3>{f.question}</h3>
+        {/* Accordions built on the browser's own details element: keyboard and screen-reader
+            support come with it, no script is needed, and every answer stays in the page
+            source for search and answer engines. The first question starts open. */}
+        <div className="faq-list">
+          {items.map((f, i) => (
+            <details key={f._key} id={`faq-${f._key}`} className="faq" open={i === 0}>
+              <summary>
+                <h3>{f.question}</h3>
+                <span className="faq-mark" aria-hidden="true" />
+              </summary>
               <p>{f.answer}</p>
-            </div>
+            </details>
           ))}
         </div>
       </div>
