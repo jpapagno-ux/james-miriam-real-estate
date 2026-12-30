@@ -27,13 +27,13 @@ export const site = {
   brokerage: "Brown Harris Stevens", // VERIFY: exact licensed brokerage name for Florida advertising
   brandStatement: "Experience Changes Your Perspective.",
   // Contact details as supplied by James on 14 December 2026.
-  // The papagnoteam.com mailboxes are shown only once they exist: until then the
-  // brokerage addresses are used. James confirmed jpapagno@bhsusa.com on 14 December 2026.
+  // Email: the bhsusa.com addresses only (owner instruction, 30 December 2026). No
+  // papagnoteam.com mailbox is shown anywhere on the site.
   // NMLS: the ID only, never a mortgage company name (James's standing rule: the real estate
   // and mortgage licences are not mixed in marketing). Miriam's ID has not been supplied.
   people: [
-    { key: "james", name: "James Papagno", phone: "561.479.6355", phoneHref: "tel:+15614796355", email: "jpapagno@bhsusa.com", teamEmail: "james@papagnoteam.com", language: null, nmls: "461234" },
-    { key: "miriam", name: "Miriam Papagno", phone: "305.803.2323", phoneHref: "tel:+13058032323", email: "mgilmore@bhsusa.com", teamEmail: "miriam@papagnoteam.com", language: "Se habla español", nmls: null },
+    { key: "james", name: "James Papagno", phone: "561.479.6355", phoneHref: "tel:+15614796355", email: "jpapagno@bhsusa.com", language: null, nmls: "461234" },
+    { key: "miriam", name: "Miriam Papagno", phone: "305.803.2323", phoneHref: "tel:+13058032323", email: "mgilmore@bhsusa.com", language: "Se habla español", nmls: null },
   ],
   // Brown Harris Stevens offices (brokerage offices, not team-owned locations). No primary
   // office is assigned (DA-01 §4). South Miami address, telephone and website are owner
@@ -80,7 +80,38 @@ export const legalPages: Record<string, string> = {
   accessibility: "Accessibility",
   "fair-housing": "Fair Housing",
   "mls-disclosures": "MLS Disclosures",
+  "brokerage-disclosures": "Brokerage Disclosures",
+  dmca: "DMCA Notice",
 };
+
+// FOOTER COMPLIANCE (owner instruction, 30 December 2026): the footer carries the same
+// brokerage affiliations, MLS credit, licence line and MLS notice as the owner's other Brown
+// Harris Stevens site, word for word, with that site's name, wording and logo left out. This
+// site's feed is Miami only, so the Florida Keys board credit is not carried over.
+export const compliance = {
+  affiliationsLabel: "Affiliations",
+  // Brown Harris Stevens affiliations, drawn in the footer's light colour.
+  affiliations: [
+    { src: "/footer/bhs-partnering-worldwide.svg", alt: "BHS Partnering Worldwide", w: 112, h: 17 },
+    { src: "/footer/leading-real-estate-companies.svg", alt: "Leading Real Estate Companies of the World", w: 112, h: 26 },
+    { src: "/footer/luxury-portfolio-international.svg", alt: "Luxury Portfolio International", w: 112, h: 28 },
+    { src: "/footer/mayfair-international-realty.svg", alt: "Mayfair International Realty", w: 112, h: 25 },
+  ],
+  mlsLabel: "Powered by MLS Miami",
+  mlsLogo: { src: "/footer/miami-realtors.png", alt: "MIAMI REALTORS®", w: 115, h: 38 },
+  licence: "James Papagno and Miriam Papagno are licensed real estate associates with Brown Harris Stevens.",
+  // Miami REALTORS IDX rules, Schedule A #10 and Schedule C #2-3. {year} follows the calendar.
+  mlsNotice:
+    "Copyright Southeast Florida Multiple Listing Service © {year}. Accuracy of listing information is not guaranteed. Listing information is provided for personal consumer, non-commercial use, solely to identify potential properties for potential purchase. All other use is strictly prohibited, is a violation of the terms of use, and may violate federal and state law. MLS data is deemed reliable but is not guaranteed accurate by MIAMI REALTORS®. Equal Housing Opportunity.",
+  copyright: "Copyright © {year} James & Miriam Papagno. All Rights Reserved.",
+  bottomLinks: [
+    { label: "Terms & Conditions", href: "/legal/terms/" },
+    { label: "Privacy Policy", href: "/legal/privacy/" },
+    { label: "Accessibility", href: "/legal/accessibility/" },
+    { label: "DMCA", href: "/legal/dmca/" },
+    { label: "Site Map", href: "/sitemap.xml" },
+  ],
+} as const;
 
 // Menus list only pages that are built. A section still on a holding page stays out of every
 // menu until it is built (launch clearance); it returns automatically when it leaves
