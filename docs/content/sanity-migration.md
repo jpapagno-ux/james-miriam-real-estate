@@ -55,3 +55,7 @@ ordered `sections` with a stable key and a typed variant, `authors`, `sources` a
 `content/buy.ts` is a temporary local fallback with the stable ID `advisory-buy`. It is deleted
 when the Sanity document exists. Draft preview, signed revalidation and a published-only public
 query are not built, because there is no Sanity project to build them against.
+
+## CS-05: Your Next Move
+
+`content/nextMove.ts` holds one `advisoryPage` record (`advisory-next-move`) and six `lifeTransition` records (`life-transition-<slug>`). On migration each becomes a Sanity document with the same ID and the file is deleted. Field map for `lifeTransition`: `title`, `slug`, `directAnswer` to `summary`, `decisionFactors`, `options`, `relatedTools` (calculator slugs), `faqs` (as `faq` references), `sources`, `seo` from `content/seo/next-move.json`, `publicationState`. `local`, `factorsNote`, `related`, `cta`, `authors` and `withheld` have no field on the current `lifeTransition` type; adding them is a schema change that needs approval. Nothing here is live in Sanity.

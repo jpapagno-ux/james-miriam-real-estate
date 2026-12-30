@@ -81,3 +81,15 @@ Sitemap V2.0 (Addendum G) and Addendum I. No existing URL changed or was removed
 | `james.papagnoteam.com` | James, individually. | Redirect rule written (DA-01). Not connected. |
 | `miriam.papagnoteam.com` | Miriam, individually. | Redirect rule written (DA-01). Not connected. |
 | `james-miriam-real-estate.vercel.app` | Protected working address. | Live, sign-in protected, not indexed. |
+
+## CS-05 route-change register (30 December 2026)
+
+Addenda F and G. No existing URL changed.
+
+| Change | Route | Notes |
+| --- | --- | --- |
+| Rebuilt | `/next-move/` | Holding page replaced by the landing page, from `content/nextMove.ts`. In review: noindex, out of the sitemap. |
+| Added | `/next-move/more-space-less-house/`, `/next-move/living-together/`, `/next-move/lifestyle-and-relocation/`, `/next-move/new-beginnings/`, `/next-move/estate-and-inherited-property/`, `/next-move/equity-build-or-renovate/` | One template, six `lifeTransition` records. In review: noindex, out of the sitemap. |
+| Not created | `/next-move/assessment/` | Later session. Any other address under `/next-move/` is not found. |
+| Navigation | Top bar | Next Move returns to the six-item menu now that its page is built. |
+| Switched off | `/islanders-home/` | Owner instruction, 30 December 2026: no Islanders Home reference for now. The holding page is not built, and the homepage chapter, the Places menu feature and the Buy page link are hidden, while `NEXT_PUBLIC_SHOW_ISLANDERS` is unset. |

@@ -1,0 +1,258 @@
+/* Your Next Move (CS-05). Layout only, from the existing tokens. */
+
+/* Six pathways. Each card takes a different ground from the palette and its own line
+   drawing, so the six read as six choices rather than one repeated tile. */
+.nm-paths {
+  background: var(--paper);
+}
+.nm-paths h2.eyebrow {
+  margin: 0;
+}
+.nm-grid {
+  list-style: none;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.nm-card a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 340px;
+  padding: clamp(24px, 3vw, 40px);
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--ivory);
+  border: 1px solid var(--rule);
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+.nm-card a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(16, 35, 46, 0.14);
+}
+.nm-card h3 {
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+  margin: auto 0 10px;
+}
+.nm-card p {
+  margin: 0;
+  font-size: 1rem;
+  max-width: 34ch;
+}
+.nm-mark {
+  width: 64px;
+  height: 60px;
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 1.5;
+  stroke-linejoin: miter;
+  margin-bottom: 28px;
+}
+.nm-num {
+  position: absolute;
+  top: clamp(24px, 3vw, 40px);
+  right: clamp(24px, 3vw, 40px);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+}
+.nm-go {
+  margin-top: 20px;
+  font-size: 1.25rem;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.nm-card a:hover .nm-go {
+  transform: translateX(6px);
+}
+.nm-card-1 a {
+  background: var(--navy);
+  color: var(--ivory);
+  border-color: var(--navy);
+}
+.nm-card-2 a {
+  background: var(--sand);
+}
+.nm-card-3 a {
+  background: var(--white);
+}
+.nm-card-4 a {
+  background: var(--ivory);
+  border-top: 3px solid var(--bronze);
+}
+.nm-card-5 a {
+  background: var(--espresso);
+  color: var(--ivory);
+  border-color: var(--espresso);
+}
+.nm-card-6 a {
+  background: var(--paper);
+  border: 1px solid var(--navy);
+}
+.nm-card-1 .nm-mark,
+.nm-card-5 .nm-mark {
+  stroke: var(--sand);
+}
+.nm-card-2 .nm-mark,
+.nm-card-6 .nm-mark {
+  stroke: var(--navy);
+}
+.nm-card-1 a:focus-visible,
+.nm-card-5 a:focus-visible {
+  outline-color: var(--ivory);
+}
+
+/* The 360° Perspective, in brief */
+.nm-360-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+}
+.nm-360 h2 {
+  margin: 0;
+}
+.nm-360-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.nm-360-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+.nm-360-list span {
+  font-family: var(--sans);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+}
+.nm-links {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.nm-links .arrow-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* A pathway page */
+.nm-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.nm-body h2 {
+  font-size: var(--display-3);
+  margin: 0 0 16px;
+}
+.nm-factors {
+  background: var(--ivory);
+  border-top: 3px solid var(--bronze);
+  padding: clamp(24px, 3vw, 40px);
+}
+.nm-factors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nm-factors li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+}
+.nm-factors li:first-child {
+  border-top: 1px solid var(--rule);
+}
+.nm-note {
+  margin: 18px 0 0;
+  font-size: var(--text-sm);
+}
+.nm-prose > div + div {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.nm-prose p {
+  max-width: 60ch;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+.nm-prose .nm-links {
+  margin-top: 8px;
+}
+.nm-byline {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  font-size: var(--text-sm);
+  border-top: 1px solid var(--rule);
+}
+.nm-others {
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  padding: clamp(40px, 6vw, 72px) 0;
+}
+.nm-others ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+}
+.nm-others .arrow-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+}
+
+@media (max-width: 1023px) {
+  .nm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nm-360-inner,
+  .nm-body-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .nm-grid,
+  .nm-360-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nm-card a {
+    min-height: 0;
+  }
+  .nm-card h3 {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-card a,
+  .nm-go {
+    transition: none;
+  }
+  .nm-card a:hover,
+  .nm-card a:hover .nm-go {
+    transform: none;
+  }
+}

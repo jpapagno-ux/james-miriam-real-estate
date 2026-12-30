@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { showDemo } from "@/lib/release";
+import { isBuilt } from "@/lib/routes";
 import type { Discipline, Homepage } from "@/content/types";
 import { AreaTag, areaStyle } from "@/components/AreaTag";
 import { CouplePhoto } from "@/components/CouplePhoto";
@@ -321,7 +322,7 @@ export function GeographicGateway({ content }: { content: GatewayContent }) {
         <div className="geo-close">
           <Paragraphs body={content.closing} />
           {content.answer ? <DirectAnswer item={content.answer} /> : null}
-          {content.more ? (
+          {content.more && isBuilt(content.more.href) ? (
             <Link href={content.more.href} className="arrow-link" data-reveal>
               {content.more.label}
             </Link>

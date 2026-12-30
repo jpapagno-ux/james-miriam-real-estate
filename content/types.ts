@@ -128,3 +128,48 @@ export type BrandStory = {
   consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta };
   withheld: { sentence: string; reason: string }[];
 };
+
+// YOUR NEXT MOVE (CS-05, Addendum F). The landing page is one advisoryPage record; each of
+// the six pathways is one Sanity "lifeTransition" document. General educational content:
+// never used to infer or target a visitor's circumstances.
+export type NextMoveLabels = { factors: string; options: string; local: string; tools: string; related: string; faqs: string; pathways: string; others: string; byline: string };
+export type NextMoveLanding = {
+  _id: "advisory-next-move";
+  _type: "advisoryPage";
+  slug: "next-move";
+  canonicalPath: "/next-move/";
+  publicationState: PublicationState;
+  copySource: string;
+  reviewedAt: string | null;
+  hero: { heading: string; subheading: string; body: string[]; ctas: Cta[]; media: MediaBrief };
+  perspective: { _key: "perspective"; heading: string; links: GatedCta[] };
+  tools: { _key: "tools"; heading: string; body: string[]; media: MediaBrief };
+  consultation: { heading: string; body: string[]; names: string; brokerage: string; language: string; cta: Cta };
+  labels: NextMoveLabels;
+};
+export type LifeTransition = {
+  _id: string;
+  _type: "lifeTransition";
+  slug: string;
+  canonicalPath: string;
+  publicationState: PublicationState;
+  copySource: string;
+  reviewedAt: string | null;
+  authors: string[];
+  title: string; // the H1, as written in the approved copy
+  directAnswer: string;
+  factorsLead: string; // "Consider" or "Start with", as the copy opens the list
+  decisionFactors: string[];
+  factorsNote?: string;
+  options: string[];
+  local: string[];
+  // Calculator slugs from lib/calculators/definitions.ts. Never a copy of a tool.
+  relatedTools: string[];
+  related: GatedCta[];
+  faqs: Faq[];
+  cta: Cta;
+  sources: string[];
+  // Phrases in the source that instruct the builder rather than address the reader, and
+  // links the copy asks for that have no verified destination. Recorded, never displayed.
+  withheld: { sentence: string; reason: string }[];
+};

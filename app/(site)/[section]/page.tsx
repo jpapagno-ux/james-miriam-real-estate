@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Holding } from "@/components/Holding";
+import { showIslanders } from "@/lib/release";
 import { pendingSections } from "@/lib/site";
 
 // Holding pages for top-level routes that are in the registry but not yet built.
@@ -11,7 +12,9 @@ type Params = { section: string };
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
-  return Object.keys(pendingSections).map((section) => ({ section }));
+  return Object.keys(pendingSections)
+    .filter((section) => showIslanders || section !== "islanders-home")
+    .map((section) => ({ section }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

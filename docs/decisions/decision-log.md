@@ -194,3 +194,19 @@ Instructed by James in conversation on 15 December 2026: "Yes we are good to go 
 Known gaps at launch, accepted by the owner and tracked on the follow-up board: legal pages carry no approved text; the footer carries no brokerage disclosure text; Our Story narratives await approval; hero panels have no photographs; no enquiry form; no live listings.
 
 Rollback: set Vercel Authentication back to all deployments and remove `SITE_INDEXABLE`, then redeploy.
+
+## CS-05 (30 December 2026)
+
+Full account: `docs/sessions/CS-05-REPORT.md`. Authorized by James on 16 December 2026 (Revision 2) and again in conversation on 30 December 2026 ("Yes go").
+
+| ID | Decision | Notes |
+| --- | --- | --- |
+| CS5-01 | CS-04 preview acceptance is recorded: pull request 9 merged on 14 December 2026 at James's instruction. | Narrative approval by James and Miriam is still open; Our Story and both profiles stay noindex. |
+| CS5-02 | Baseline and rollback reference for CS-05 is main at `434a13b` (pull request 10). | The package cites `4aa96bf`, which is one merge earlier. |
+| CS5-03 | The landing page is an `advisoryPage` record and each pathway a `lifeTransition` record. No schema type is added. | Sanity is not connected; the records are typed local content. |
+| CS5-04 | The six pages are in review: noindex and out of the sitemap, on every environment. | Production has been indexable since LAUNCH-01, so each page carries its own noindex. |
+| CS5-05 | Sentences are the source's own. "Consider a, b and c" lists are shown as lists. Builder instructions and links with no verified destination are recorded as withheld. | A test compares every sentence and factor with the source. |
+| CS5-06 | No Loan Studio link. No route or content by that name exists in this repository or Vercel project. | Open: where Loan Studio lives. |
+| CS5-07 | No enquiry form, advisor chat or tracking on these pages. Every call to action goes to `/contact/`. | No lead destination exists yet. |
+| OWN-05 | Owner instruction, 30 December 2026: "This is a local site, no Islanders reference at all for now." | `showIslanders` switch in `lib/release.ts`, off by default. Content records are kept. |
+| OWN-06 | Owner instruction, 30 December 2026: domain is not to go live yet. | No DNS change. |

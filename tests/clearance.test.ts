@@ -19,7 +19,7 @@ describe("launch clearance (LC-01)", () => {
   });
   it("lists no holding page in any menu", () => {
     for (const item of [...primaryNav, ...secondaryNav]) expect(item.href.split("/").filter(Boolean).join("/") in pendingSections, item.href).toBe(false);
-    expect(primaryNav.map((n) => n.label)).toEqual(["Buy", "Sell", "Properties", "Places", "Our Story"]);
+    expect(primaryNav.map((n) => n.label)).toEqual(["Buy", "Sell", "Next Move", "Properties", "Places", "Our Story"]);
   });
   it("shows private-review wording only behind the demo switch", () => {
     expect(read("components/Slot.tsx")).toContain("quiet || !showDemo");

@@ -1,5 +1,6 @@
 "use client";
 
+import { showIslanders } from "@/lib/release";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -10,7 +11,7 @@ import { communitiesIn, regions } from "@/lib/places";
 import { Slot } from "./Slot";
 
 // The Islanders Home is promoted in the menus only once its page is built.
-const islandersReady = !("islanders-home" in pendingSections);
+const islandersReady = showIslanders && !("islanders-home" in pendingSections);
 
 type MenuKey = "properties" | "places";
 
