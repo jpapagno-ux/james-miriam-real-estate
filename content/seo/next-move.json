@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "source": "CS-05 Revision 2, 04-SEO-AEO.json",
+  "productionOrigin": "https://papagnoteam.com",
+  "previewRobots": {
+    "index": false,
+    "follow": false
+  },
+  "structuredDataPolicy": "WebPage and BreadcrumbList only, matching visible facts. FAQs are visible copy; no FAQ rich-result markup.",
+  "indexingPolicy": "Noindex and out of the sitemap until separate launch authorization.",
+  "pages": [
+    {
+      "route": "/next-move/",
+      "canonicalPath": "/next-move/",
+      "title": "What’s Your Next Move? | James & Miriam Papagno",
+      "description": "Explore options for staying, moving, buying, selling or building with James and Miriam Papagno.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/more-space-less-house/",
+      "canonicalPath": "/next-move/more-space-less-house/",
+      "title": "More Space. Less House. | Papagno Team",
+      "description": "Compare layout, maintenance and ownership costs when considering a larger or smaller home.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/living-together/",
+      "canonicalPath": "/next-move/living-together/",
+      "title": "Living Together | Papagno Team",
+      "description": "Explore flexible layouts, privacy and practical considerations for sharing a home.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/lifestyle-and-relocation/",
+      "canonicalPath": "/next-move/lifestyle-and-relocation/",
+      "title": "A Different Lifestyle | Papagno Team",
+      "description": "Consider everyday living, relocation and ownership costs across Florida.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/new-beginnings/",
+      "canonicalPath": "/next-move/new-beginnings/",
+      "title": "A New Beginning | Papagno Team",
+      "description": "Explore housing options discreetly when your household needs change.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/estate-and-inherited-property/",
+      "canonicalPath": "/next-move/estate-and-inherited-property/",
+      "title": "When Life Changes | Papagno Team",
+      "description": "Consider practical property decisions and professional guidance for an inherited home.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/next-move/equity-build-or-renovate/",
+      "canonicalPath": "/next-move/equity-build-or-renovate/",
+      "title": "Stay. Sell. Or Solve? | Papagno Team",
+      "description": "Compare staying, selling, renovation and building before making a property decision.",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    }
+  ]
+}

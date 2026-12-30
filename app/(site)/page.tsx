@@ -1,3 +1,4 @@
+import { showIslanders } from "@/lib/release";
 import type { Metadata } from "next";
 import "../home.css";
 import "../home-cs01.css";
@@ -82,7 +83,7 @@ export default function HomePage() {
       <GeographicGateway content={home.findYourPlace} />
 
       {/* 06 — The Islanders Home */}
-      <IslandersHomeFeature content={home.islanders} />
+      {showIslanders ? <IslandersHomeFeature content={home.islanders} /> : null}
 
       {/* 07 — Perspectives */}
       <PerspectivesPreview content={home.perspectives} />

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { showDemo } from "@/lib/release";
-import { domains, legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
+import { compliance, domains, legalPages, primaryNav, secondaryNav, site } from "@/lib/site";
 import { BrokerageLogo } from "./BrokerageLogo";
 
 export function Footer() {
+  const year = String(new Date().getFullYear());
   return (
     <footer className="site-footer on-dark">
       <div className="wrap">
@@ -69,19 +69,38 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="legal">
-          <p>
-            Equal Housing Opportunity. We support the Fair Housing Act and equal opportunity in housing for every
-            person.
+        {/* Brown Harris Stevens affiliations */}
+        <div className="footer-band">
+          <h2>{compliance.affiliationsLabel}</h2>
+          <ul className="footer-affiliates">
+            {compliance.affiliations.map((a) => (
+              <li key={a.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={a.src} alt={a.alt} width={a.w * 1.6} height={a.h * 1.6} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* MLS credit, licence line and the MLS notice */}
+        <div className="footer-band">
+          <h2>{compliance.mlsLabel}</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="footer-mls" src={compliance.mlsLogo.src} alt={compliance.mlsLogo.alt} width={compliance.mlsLogo.w} height={compliance.mlsLogo.h} loading="lazy" />
+          <p className="footer-notice">
+            {compliance.licence} {compliance.mlsNotice.replace("{year}", year)}
           </p>
-          {/* The brokerage disclosure text has not been supplied. The reminder shows in private
-              review only; the public build must not launch without the real text (clearance list). */}
-          {showDemo ? (
-            <p>
-              Brokerage licence lines, the Brown Harris Stevens disclaimer and MLS disclosures will appear here once
-              supplied and approved by the brokerage.
-            </p>
-          ) : null}
+        </div>
+        <div className="footer-bottom">
+          <span>{compliance.copyright.replace("{year}", year)}</span>
+          <nav aria-label="Legal">
+            <ul>
+              {compliance.bottomLinks.map((l) => (
+                <li key={l.href}>
+                  {l.href.endsWith(".xml") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

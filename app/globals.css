@@ -1166,3 +1166,57 @@ figure:empty {
 .why-grid:has(> .why-figure:empty) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Footer compliance bands: affiliations, MLS credit and notice, copyright bar. */
+.footer-band {
+  border-top: 1px solid var(--rule-light);
+  margin-top: 44px;
+  padding-top: 36px;
+  text-align: center;
+}
+.site-footer .footer-affiliates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px 64px;
+  margin-top: 8px;
+}
+.footer-affiliates img {
+  height: 40px;
+  width: auto;
+  opacity: 0.9;
+  display: block;
+}
+.footer-mls {
+  height: 38px;
+  width: auto;
+  margin: 4px auto 0;
+  display: block;
+}
+.footer-notice {
+  max-width: 900px;
+  margin: 26px auto 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--sand);
+}
+.footer-bottom {
+  border-top: 1px solid var(--rule-light);
+  margin-top: 40px;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  font-size: 0.82rem;
+  color: var(--sand);
+}
+.site-footer .footer-bottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.site-footer .footer-bottom li a {
+  min-height: 24px;
+}
