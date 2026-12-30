@@ -5,6 +5,8 @@ Authorized by James on 16 December 2026 and again in conversation on 30 December
 
 **Recommendation: GO for owner review of the build. HOLD on the push and the protected preview until the repository is private.**
 
+> **Update, 30 December 2026, 11:40 Eastern.** James instructed in conversation: "let's go to CS-05 and push the footer live on the site." The branch was pushed and merged on that instruction, together with the footer compliance commit. The repository was still public at that moment, so risk R-2 stays open and is the owner's to close. The independent review named in Revision 2 did not take place before the merge. The sections below describe the state before this update.
+
 The build is complete and tested on a local copy of the site. It is committed on the branch `session/cs-05-next-move` in the working copy only. Nothing has been pushed, because the repository was still public when this report was written and Revision 2 forbids new commits on a public repository (PC-00A risk R-2). There is therefore no Vercel preview address yet.
 
 ## 1. Pre-development checks

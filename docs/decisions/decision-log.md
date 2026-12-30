@@ -210,3 +210,5 @@ Full account: `docs/sessions/CS-05-REPORT.md`. Authorized by James on 16 Decembe
 | CS5-07 | No enquiry form, advisor chat or tracking on these pages. Every call to action goes to `/contact/`. | No lead destination exists yet. |
 | OWN-05 | Owner instruction, 30 December 2026: "This is a local site, no Islanders reference at all for now." | `showIslanders` switch in `lib/release.ts`, off by default. Content records are kept. |
 | OWN-06 | Owner instruction, 30 December 2026: domain is not to go live yet. | No DNS change. |
+| OWN-07 | Owner instruction, 30 December 2026: bhsusa.com email addresses only; footer compliance content carried over from his other Brown Harris Stevens site without that site's name, wording or logo. | `compliance` in `lib/site.ts`, `tests/footer.test.ts`. Legal page text is still not supplied. |
+| OWN-08 | Owner instruction, 30 December 2026, 11:38 Eastern: push CS-05 and the footer live. Merged to main with the repository still public. | R-2 (repository privacy) remains open. The seven Next Move pages are public and noindex. |
