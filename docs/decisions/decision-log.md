@@ -212,3 +212,14 @@ Full account: `docs/sessions/CS-05-REPORT.md`. Authorized by James on 16 Decembe
 | OWN-06 | Owner instruction, 30 December 2026: domain is not to go live yet. | No DNS change. |
 | OWN-07 | Owner instruction, 30 December 2026: bhsusa.com email addresses only; footer compliance content carried over from his other Brown Harris Stevens site without that site's name, wording or logo. | `compliance` in `lib/site.ts`, `tests/footer.test.ts`. Legal page text is still not supplied. |
 | OWN-08 | Owner instruction, 30 December 2026, 11:38 Eastern: push CS-05 and the footer live. Merged to main with the repository still public. | R-2 (repository privacy) remains open. The seven Next Move pages are public and noindex. |
+
+## JPMP-IDX-01 (31 Dec 2026)
+
+| ID | Decision | Source |
+|---|---|---|
+| OWN-09 | Build the IDX with a separate loader in Vercel that holds the MLS key; review everything loaded, then select what goes live, with Miriam Papagno as the contact. No person or agent signs in to the MLS. | Owner, 30 and 31 Dec 2026 |
+| OWN-10 | First load: all homes for sale in zip 33176, plus Pinecrest and Palmetto Bay, limit 250. | Owner, 30 Dec 2026 |
+| IDX-01 | One feed only (Miami through Bridge). | Build |
+| IDX-02 | The Bridge licence agreement is recorded by the owner when loading is switched on. | Build |
+| IDX-03 | MLS permissions start closed until the MLS's answer for this site is on file. | Build |
+| IDX-04 | Over the limit, every 33176 home is kept first, then the newest by on-market date. Proposed 31 Dec 2026; the owner said go without changing it. | Build |

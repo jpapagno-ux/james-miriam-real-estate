@@ -1,0 +1,20 @@
+{
+  "name": "papagno-idx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Property database and MLS loader for PapagnoTeam.com. Deployed on its own as the Vercel project papagno-idx-sync; the website build never includes it.",
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs",
+    "setup:sql": "node scripts/build-setup.mjs",
+    "test": "node --test --test-concurrency=1 --test-force-exit test/*.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/oidc": "^3.0.0",
+    "@vercel/schedules": "0.1.0",
+    "pg": "^8.16.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}
