@@ -223,3 +223,7 @@ Full account: `docs/sessions/CS-05-REPORT.md`. Authorized by James on 16 Decembe
 | IDX-02 | The Bridge licence agreement is recorded by the owner when loading is switched on. | Build |
 | IDX-03 | MLS permissions start closed until the MLS's answer for this site is on file. | Build |
 | IDX-04 | Over the limit, every 33176 home is kept first, then the newest by on-market date. Proposed 31 Dec 2026; the owner said go without changing it. | Build |
+| OWN-11 | Load rentals, land and 2-4 family as well as homes for sale, and add Kendall. A "recently closed" section of Miriam Papagno's own deals from the last 6 months is wanted; not built yet. | Owner, 1 Jan 2027 |
+| IDX-05 | Kendall is defined by zip codes 33173, 33183 and 33186 (33176 is its own area; West Kendall left out). Proposed 1 Jan 2027; awaiting the owner's confirmation. | Build |
+| IDX-06 | The limit starts at 750 so the first load finishes inside the job's time limit; raised after the first run is timed. | Build |
+| IDX-07 | The database definition files were edited in place for this change because no hosted database had been created from them. From the first Neon setup onward, only new files are added. | Build |

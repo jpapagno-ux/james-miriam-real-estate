@@ -85,7 +85,7 @@ create table core.load_rule (
   source_code     text primary key references core.source_system,
   place_slugs     text[] not null check (cardinality(place_slugs) > 0),
   statuses        text[] not null check (cardinality(statuses) > 0 and statuses <@ array['Active','Active Under Contract','Pending','Coming Soon']),
-  property_types  text[] not null check (cardinality(property_types) > 0 and property_types <@ array['Residential','Land']),
+  property_types  text[] not null check (cardinality(property_types) > 0 and property_types <@ array['Residential','Residential Lease','Residential Income','Land']),
   waterfront_only boolean not null default true,
   min_price       numeric(14,2) check (min_price > 0),
   max_listings    int not null default 250 check (max_listings between 1 and 250),
@@ -173,7 +173,7 @@ create table core.property (
   latitude           numeric(9,6),
   longitude          numeric(9,6),
   property_type      text not null default 'Residence'
-                       check (property_type in ('Residence','New Construction','New Development','Vacant Lot')),
+                       check (property_type in ('Residence','New Construction','New Development','Vacant Lot','Multi-Family')),
   airtable_record_id text unique,
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now(),
@@ -193,6 +193,7 @@ create table core.listing (
   property_id           text not null references core.property,
   standard_status       text not null check (standard_status in
                           ('Active','Active Under Contract','Pending','Coming Soon','Hold','Withdrawn','Canceled','Expired','Closed','Sample')),
+  listing_type          text not null default 'For Sale' check (listing_type in ('For Sale','For Rent')), -- For Rent: list_price is the monthly rent
   list_price            numeric(14,2) check (list_price > 0),
   original_list_price   numeric(14,2),
   bedrooms              int check (bedrooms >= 0),
@@ -349,7 +350,7 @@ begin
   return n;
 end $$;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0001_core.sql', 'a16ec863133ee87561f3d68516006c76b5485d0b4d2538ab77e47d413a56b097');
+insert into ops.migration (name, sha256) values ('0001_core.sql', '318164ae42e0eb781376aef8c4b77c0c7f965af9765d5399d9216341300326de');
 execute $pt_file$-- IH-IDX-01A · 0002 · Property Selection Studio, collections and The Weekend Edit.
 -- Neon holds which home, in what order, on what basis, approved by whom.
 -- Sanity holds the words and links back by ID.
@@ -501,7 +502,7 @@ where sel.stage = 'published' and (sel.basis <> 'mls_cleared_curation' or s.cura
 -- One row per home that may be shown now. A source that has not refreshed inside its limit
 -- (12 hours for MLS data) drops out by itself instead of showing stale listings.
 create view core.displayable_listing as
-select distinct on (l.property_id) l.*, s.attribution_note, s.disclaimer, s.kind as source_kind, s.market as source_market, s.ai_use_allowed,
+select distinct on (l.property_id, l.listing_type) l.*, s.attribution_note, s.disclaimer, s.kind as source_kind, s.market as source_market, s.ai_use_allowed,
        coalesce(r.finished_at, l.last_seen_at) as data_as_of
 from core.listing l
 join core.source_system s using (source_code)
@@ -523,7 +524,7 @@ where s.display_enabled
   and (s.kind = 'manual' or (l.list_office_name is not null and coalesce(l.list_office_phone, l.list_office_email) is not null))
   -- hand-entered homes appear only when their selection is published, with its basis on record
   and (s.kind <> 'manual' or exists (select 1 from core.published_selection ps where ps.listing_pk = l.listing_pk))
-order by l.property_id, s.display_priority, l.source_modified_at desc;
+order by l.property_id, l.listing_type, s.display_priority, l.source_modified_at desc;
 
 create view public_api.listing as
 select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
@@ -536,7 +537,7 @@ select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
   p.city, p.postal_code, p.property_type,
   pl.slug as place_slug, pl.name as place_name, isl.slug as island_slug, isl.name as island_name,
   reg.slug as region_slug, reg.name as region_name,
-  l.standard_status, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
+  l.standard_status, l.listing_type, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
   l.waterfront, l.waterfront_ft, l.waterfront_features, l.dock, l.boat_lift, l.pool,
   l.association_fee, l.association_fee_freq, l.annual_tax, l.public_remarks,
   l.mls_number, l.list_office_name, l.list_office_phone, l.list_office_email, l.list_agent_name,
@@ -622,7 +623,7 @@ select pl.market, pl.property_id, pl.slug, pl.island_slug, pl.island_name, pl.st
 from public_api.listing pl join core.listing l using (listing_pk) join core.source_system s using (source_code)
 where s.ai_use_allowed;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0003_public_views.sql', '529aa79228e9cea6386a034411520026446c491e6ed2327b75e94725b7d4e85e');
+insert into ops.migration (name, sha256) values ('0003_public_views.sql', '34a164060f1bbe11282312a02490a453f187c10f8b622394018b22e048227481');
 execute $pt_file$-- IH-IDX-01A · 0004 · Least-access roles. These cannot log in and hold no password.
 -- Login users are created outside the repository; see docs/ih-idx-01a/credentials.md.
 do $$
@@ -890,7 +891,7 @@ select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
   p.city, p.postal_code, p.property_type,
   pl.slug as place_slug, pl.name as place_name, isl.slug as island_slug, isl.name as island_name,
   reg.slug as region_slug, reg.name as region_name,
-  l.standard_status, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
+  l.standard_status, l.listing_type, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
   l.waterfront, l.waterfront_ft, l.waterfront_features, l.dock, l.boat_lift, l.pool,
   l.association_fee, l.association_fee_freq, l.annual_tax, l.public_remarks,
   l.mls_number, l.list_office_name, l.list_office_phone, l.list_office_email, l.list_agent_name,
@@ -950,7 +951,7 @@ $$;
 
 revoke execute on all functions in schema ops from public;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0007_studio_selection.sql', '7da1db94f802d7d03b13423ee4924a21f18ed7338c3c6b791db0ad3b4f3e06c9');
+insert into ops.migration (name, sha256) values ('0007_studio_selection.sql', '1b4de910e446d746af9cfbefc2d11c0577a6946d2c3d658ef382348fc9669dd2');
 execute $pt_file$-- IH-IDX-01D · 0008 · Lift the 250-listing test cap. Additive only.
 -- The first load was capped at 250 as a test. James chose a $1M floor (about 800 homes), and the
 -- database will grow to the full feed, so the cap now allows up to 5,000 and is set by one line.
@@ -1007,7 +1008,7 @@ select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
   p.city, p.postal_code, p.property_type,
   pl.slug as place_slug, pl.name as place_name, isl.slug as island_slug, isl.name as island_name,
   reg.slug as region_slug, reg.name as region_name,
-  l.standard_status, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
+  l.standard_status, l.listing_type, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
   l.waterfront, l.waterfront_ft, l.waterfront_features, l.dock, l.boat_lift, l.pool,
   l.association_fee, l.association_fee_freq, l.annual_tax, l.public_remarks,
   l.mls_number, l.list_office_name, l.list_office_phone, l.list_office_email, l.list_agent_name,
@@ -1049,7 +1050,7 @@ $$;
 
 revoke execute on all functions in schema ops from public;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0009_selection_tagline.sql', '9d81ec78d385c73821d5ca26998f518b8074a4fa132d9d639902a0e14af31d67');
+insert into ops.migration (name, sha256) values ('0009_selection_tagline.sql', '057aeca8abbb5fb186686a6f9fa38e01b8025abab01f23ce43b3e3e0bddf5d66');
 execute $pt_file$-- IH-UX-10 · 0010 · Photo quality for each home, so James features homes that photograph well. Additive only.
 -- Filled by the hourly photo job (labels only; the photographs themselves are never stored or altered).
 alter table core.listing add column if not exists photo_score smallint check (photo_score between 1 and 5);
@@ -1099,7 +1100,7 @@ select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
   p.city, p.postal_code, p.property_type,
   pl.slug as place_slug, pl.name as place_name, isl.slug as island_slug, isl.name as island_name,
   reg.slug as region_slug, reg.name as region_name,
-  l.standard_status, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
+  l.standard_status, l.listing_type, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
   l.waterfront, l.waterfront_ft, l.waterfront_features, l.dock, l.boat_lift, l.pool,
   l.association_fee, l.association_fee_freq, l.annual_tax, l.public_remarks,
   l.mls_number, l.list_office_name, l.list_office_phone, l.list_office_email, l.list_agent_name,
@@ -1141,10 +1142,11 @@ $$;
 
 revoke execute on all functions in schema ops from public;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0011_reasons_notes.sql', '4af0282d2c4bbea2372b7bcb4b2d36af313b57161d35ca5b19efa9e986799b48');
+insert into ops.migration (name, sha256) values ('0011_reasons_notes.sql', '7552a48477e614fdc794dab57edc768668b681cbcc9fb498ecf61d1906150d34');
 execute $pt_file$-- JPMP-IDX-01 · 0012 · Papagno Team local rule. Runs once on a new, empty database.
 -- Turns the shared loader into this site's loader: one feed (Miami, through Miriam Papagno's Bridge access),
--- three local areas (zip 33176, Pinecrest, Palmetto Bay), homes for sale only, no price floor, no waterfront test.
+-- four local areas (zip 33176, Kendall, Pinecrest, Palmetto Bay); homes for sale, rentals, land and 2-4 family;
+-- no price floor, no waterfront test.
 -- Nothing loads until ops.start_miami_load(...) is run by the owner, and nothing shows until ops.enable_miami_display(...).
 
 -- One feed only. The second feed and its website views are removed; this site has a single market.
@@ -1172,22 +1174,24 @@ insert into core.place (slug, name, place_type, parent_id, sort_order, publicati
   ('miami-dade', 'Miami-Dade', 'region', null, 1, 'Approved');
 insert into core.place (slug, name, place_type, parent_id, sort_order, publication_status)
 select v.slug, v.name, 'area', r.place_id, v.n, 'Approved'
-from (values ('zip-33176', '33176', 1), ('pinecrest', 'Pinecrest', 2), ('palmetto-bay', 'Palmetto Bay', 3)) v(slug, name, n)
+from (values ('zip-33176', '33176', 1), ('kendall', 'Kendall', 2), ('pinecrest', 'Pinecrest', 3), ('palmetto-bay', 'Palmetto Bay', 4)) v(slug, name, n)
 cross join (select place_id from core.place where slug = 'miami-dade') r;
 
--- How a listing finds its area. Lower priority number wins, so the zip code is checked before the village name.
+-- How a listing finds its area. Lower priority number wins, so a zip code is checked before the village name.
+-- The MLS files Kendall homes under the city "Miami", so Kendall is defined by its zip codes (33176 is its own area).
 insert into core.place_match_rule (place_id, match_field, match_type, match_value, priority)
 select p.place_id, v.f, 'exact', v.val, v.pri
 from (values
   ('zip-33176', 'postal_code', '33176', 10),
+  ('kendall', 'postal_code', '33173', 20), ('kendall', 'postal_code', '33183', 20), ('kendall', 'postal_code', '33186', 20),
   ('pinecrest', 'city', 'Pinecrest', 50), ('pinecrest', 'city', 'Village of Pinecrest', 50),
   ('palmetto-bay', 'city', 'Palmetto Bay', 50), ('palmetto-bay', 'city', 'Village of Palmetto Bay', 50)
 ) v(slug, f, val, pri)
 join core.place p on p.slug = v.slug;
 
 update core.load_rule
-   set place_slugs = array['zip-33176','pinecrest','palmetto-bay'], statuses = array['Active','Coming Soon'],
-       property_types = array['Residential'], waterfront_only = false, min_price = null, max_listings = 250,
+   set place_slugs = array['zip-33176','kendall','pinecrest','palmetto-bay'], statuses = array['Active','Coming Soon'],
+       property_types = array['Residential','Residential Lease','Residential Income','Land'], waterfront_only = false, min_price = null, max_listings = 750,
        priority_postals = array['33176'], approved_by = null, approved_on = null
  where source_code = 'MIAMI';
 
@@ -1201,7 +1205,7 @@ begin
   end if;
   update core.load_rule set approved_by = trim(p_approved_by), approved_on = current_date where source_code = 'MIAMI';
   update core.source_system set license_status = 'approved', agreement_ref = trim(p_agreement), ingest_enabled = true where source_code = 'MIAMI';
-  return format('Loading is ON: homes for sale in 33176, Pinecrest and Palmetto Bay, at most %s listings. Display is %s.',
+  return format('Loading is ON: homes for sale, rentals, land and 2-4 family in 33176, Kendall, Pinecrest and Palmetto Bay, at most %s listings. Display is %s.',
     (select max_listings from core.load_rule where source_code = 'MIAMI'),
     (select case when display_enabled then 'ON' else 'OFF' end from core.source_system where source_code = 'MIAMI'));
 end $$;
@@ -1209,7 +1213,7 @@ end $$;
 create or replace function ops.check_setup() returns table (item text, result text, detail text)
 language sql stable set search_path = pg_catalog as $$
   select 'Migrations', case when count(*) = 12 then 'PASS' else 'FAIL' end, count(*) || ' of 12 applied' from ops.migration
-  union all select 'Local areas', case when count(*) = 3 then 'PASS' else 'FAIL' end, count(*) || ' of 3 approved'
+  union all select 'Local areas', case when count(*) = 4 then 'PASS' else 'FAIL' end, count(*) || ' of 4 approved'
     from core.load_rule r join core.place p on p.slug = any(r.place_slugs) and p.publication_status = 'Approved' where r.source_code = 'MIAMI'
   union all select 'Limited logins', case when count(*) = 4 then 'PASS' else 'NOT YET' end, count(*) || ' of 4 created'
     from pg_roles where rolname in ('papagno_ingest','papagno_web','papagno_studio','papagno_agent') and rolcanlogin
@@ -1225,6 +1229,6 @@ $$;
 
 revoke execute on all functions in schema ops from public;
 $pt_file$;
-insert into ops.migration (name, sha256) values ('0012_papagno_local.sql', 'b82464df370f5e4e9710f954e0db15a07d5b1f010edd3921ac7a5964d7585bd7');
+insert into ops.migration (name, sha256) values ('0012_papagno_local.sql', '78f2614302e7fd18042d4463a7ee5d0dcd542ef32083837bf4611259dabfad91');
 end
 $pt_setup$;

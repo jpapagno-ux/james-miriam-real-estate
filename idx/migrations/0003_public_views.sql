@@ -16,7 +16,7 @@ where sel.stage = 'published' and (sel.basis <> 'mls_cleared_curation' or s.cura
 -- One row per home that may be shown now. A source that has not refreshed inside its limit
 -- (12 hours for MLS data) drops out by itself instead of showing stale listings.
 create view core.displayable_listing as
-select distinct on (l.property_id) l.*, s.attribution_note, s.disclaimer, s.kind as source_kind, s.market as source_market, s.ai_use_allowed,
+select distinct on (l.property_id, l.listing_type) l.*, s.attribution_note, s.disclaimer, s.kind as source_kind, s.market as source_market, s.ai_use_allowed,
        coalesce(r.finished_at, l.last_seen_at) as data_as_of
 from core.listing l
 join core.source_system s using (source_code)
@@ -38,7 +38,7 @@ where s.display_enabled
   and (s.kind = 'manual' or (l.list_office_name is not null and coalesce(l.list_office_phone, l.list_office_email) is not null))
   -- hand-entered homes appear only when their selection is published, with its basis on record
   and (s.kind <> 'manual' or exists (select 1 from core.published_selection ps where ps.listing_pk = l.listing_pk))
-order by l.property_id, s.display_priority, l.source_modified_at desc;
+order by l.property_id, l.listing_type, s.display_priority, l.source_modified_at desc;
 
 create view public_api.listing as
 select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
@@ -51,7 +51,7 @@ select core.market_of_region(reg.slug) as market, l.listing_pk, l.property_id,
   p.city, p.postal_code, p.property_type,
   pl.slug as place_slug, pl.name as place_name, isl.slug as island_slug, isl.name as island_name,
   reg.slug as region_slug, reg.name as region_name,
-  l.standard_status, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
+  l.standard_status, l.listing_type, l.list_price, l.bedrooms, l.bathrooms, l.living_area_sqft, l.lot_acres, l.year_built,
   l.waterfront, l.waterfront_ft, l.waterfront_features, l.dock, l.boat_lift, l.pool,
   l.association_fee, l.association_fee_freq, l.annual_tax, l.public_remarks,
   l.mls_number, l.list_office_name, l.list_office_phone, l.list_office_email, l.list_agent_name,

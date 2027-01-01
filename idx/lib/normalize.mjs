@@ -12,7 +12,8 @@ const bool = (v) => (typeof v === "boolean" ? v : null);
 const list = (v) => (Array.isArray(v) ? v.map(String) : typeof v === "string" && v ? v.split(",").map((s) => s.trim()).filter(Boolean) : []);
 const when = (v) => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
 
-const TYPES = { Residential: "Residence", Land: "Vacant Lot" };
+/** The MLS type to the site's word for the property. A rental is a residence that is for rent. */
+const TYPES = { Residential: "Residence", "Residential Lease": "Residence", "Residential Income": "Multi-Family", Land: "Vacant Lot" };
 
 /**
  * The MLS's own type, reduced to the load rule's words. Miami lists land as "Land/Boat Docks":
@@ -52,6 +53,7 @@ export function normalizeReso(r) {
       listing_key: listingKey,
       mls_number: text(r.ListingId),
       standard_status: text(r.StandardStatus),
+      listing_type: type === "Residential Lease" ? "For Rent" : "For Sale",
       list_price: pos(r.ListPrice),
       original_list_price: pos(r.OriginalListPrice),
       bedrooms: num(r.BedroomsTotal),

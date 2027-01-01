@@ -137,6 +137,8 @@ test("36 each of the three areas is recognised, the zip code first, and nearby p
   const slug = new Map((await rows("select place_id, slug from core.place")).map((r) => [r.place_id, r.slug]));
   const at = (city, postal_code) => slug.get(find({ city, postal_code, subdivision: "Sample", street: "Samplewood Lane" })) ?? null;
   for (const [city, zip, want] of WHERE) assert.equal(at(city, zip), want);
+  for (const zip of ["33173", "33183", "33186"]) assert.equal(at("Miami", zip), "kendall");
+  assert.equal(at("Miami", "33193"), null, "West Kendall is not in the rule");
   assert.equal(at("Pinecrest", "33176"), "zip-33176", "a 33176 address counts as 33176 whatever city the feed gives");
   assert.equal(at("Village of Palmetto Bay", "33158"), "palmetto-bay");
   assert.equal(at("VILLAGE OF PINECREST", "33156"), "pinecrest");
@@ -153,16 +155,19 @@ test("37 while Miami is off the sync job never contacts Bridge", async () => {
 });
 
 test("38 the count job returns counts, shows what the limit would keep, and stores no listing", async () => {
-  const listings = [...homes(400), home(402, { FeedTypes: ["VOW"] }), home(403, { PropertyType: "Residential Lease" }), home(404, { City: "Miami", PostalCode: "33143" }), home(405, { StandardStatus: "Closed" }), home(408, { PropertyType: "Land" })]
+  const listings = [...homes(400), home(402, { FeedTypes: ["VOW"] }), home(403, { PropertyType: "Commercial Sale" }), home(404, { City: "Miami", PostalCode: "33143" }), home(405, { StandardStatus: "Closed" }), home(408, { PropertyType: "Business Opportunity" })]
     .map((h, n) => (n < 400 ? h : { ...h, ListingKey: `SYN_MIAMI-x${n}` }));
+  assert.equal(await one("select max_listings from core.load_rule where source_code = 'MIAMI'"), 750, "the first limit");
+  await db.query("select ops.set_miami_limit(250)");
   const bridge = fakeBridge({ listings });
   const c = await login("DATABASE_URL_INGEST");
   const lines = [];
   const r = await runJob("miami-count", (d) => countMiami(d, bridge.make()), { open: async () => c, log: (l) => lines.push(l) });
   assert.equal(r.passed, true);
   assert.deepEqual([r.matching, r.wouldLoad, r.limit], [400, 250, 250]);
-  assert.deepEqual(r.matchingByArea, { "zip-33176": 200, pinecrest: 100, "palmetto-bay": 100 });
-  assert.deepEqual(r.wouldLoadByArea, { "zip-33176": 200, pinecrest: 25, "palmetto-bay": 25 });
+  assert.deepEqual(r.matchingByArea, { "zip-33176": 200, kendall: 0, pinecrest: 100, "palmetto-bay": 100 });
+  assert.deepEqual(r.wouldLoadByArea, { "zip-33176": 200, kendall: 0, pinecrest: 25, "palmetto-bay": 25 });
+  assert.deepEqual(r.matchingByType, { Residential: 400 });
   assert.deepEqual([r.checks["everything that matches fits the limit"], r.checks["the priority postal codes fit the limit"]], [false, true]);
   assert.equal(r.fields.newestBy, "OnMarketDate");
   assert.equal(await one("select count(*)::int from core.listing where source_code = 'MIAMI'"), 0);
@@ -190,7 +195,7 @@ const live = () => one("select count(*)::int from core.listing where source_code
 
 test("40 the first load stores only homes inside the rule, on the loader's own login, and shows none", async () => {
   const start = new Date(Date.now() + 86400e3).toISOString(), end = new Date(Date.now() + 90000e3).toISOString();
-  const outside = [home(403, { PropertyType: "Residential Lease" }), home(404, { City: "Miami", PostalCode: "33143" }), home(408, { PropertyType: "Land" })].map((h, n) => ({ ...h, ListingKey: `SYN_MIAMI-x${n}` }));
+  const outside = [home(403, { PropertyType: "Commercial Sale" }), home(404, { City: "Miami", PostalCode: "33143" }), home(408, { PropertyType: "Business Opportunity" })].map((h, n) => ({ ...h, ListingKey: `SYN_MIAMI-x${n}` }));
   const bridge = fakeBridge({ listings: [...homes(200), ...outside], openHouses: [{ ListingKey: "SYN_MIAMI-100", ...openHouse("A", start, end) }] });
   const { result, lines } = await sync(bridge);
   assert.equal(result.passed, true, lines.join("\n"));
@@ -288,6 +293,26 @@ test("49 when display is later approved: homes show in the site search, Coming S
   assert.equal(await one("select count(*)::int from site_miami.listing where listing_pk = $1", [closed]), 0);
   await db.query("rollback");
   assert.equal(await one("select count(*)::int from site_miami.listing"), 0);
+});
+
+test("52 rentals, 2-4 family and land load too; a home for sale and for rent shows once under each", async () => {
+  const typed = [
+    home(1000, { PropertyType: "Residential Lease", ListPrice: 4500 }), home(1004, { PropertyType: "Residential Income" }),
+    home(1008, { PropertyType: "Land/Boat Docks", PropertySubType: "Residential Lot" }), home(1012, { StreetNumber: "1100" }), home(1016, { PropertyType: "Land/Boat Docks", PropertySubType: "Boat Slip" }),
+  ];
+  const { result, lines } = await sync(fakeBridge({ listings: [...homes(400), ...typed] }));
+  assert.equal(result.passed, true, lines.join("\n"));
+  const got = await rows(`select l.listing_key, l.listing_type, l.list_price::int as price, p.property_type, l.property_id from core.listing l join core.property p using (property_id)
+    where l.removed_at is null and l.listing_key = any($1) order by 1`, [typed.map((t) => t.ListingKey)]);
+  assert.deepEqual(got.map((g) => [g.listing_key, g.listing_type, g.property_type]), [
+    ["SYN_MIAMI-1000", "For Rent", "Residence"], ["SYN_MIAMI-1004", "For Sale", "Multi-Family"], ["SYN_MIAMI-1008", "For Sale", "Vacant Lot"], ["SYN_MIAMI-1012", "For Sale", "Residence"],
+  ], "a boat slip sold on its own is left out");
+  assert.equal(got[0].property_id, got[3].property_id, "the rental and the sale are the same home");
+  await db.query("begin");
+  await db.query("select ops.enable_miami_display('Test disclaimer', null, 'Miriam Papagno')");
+  assert.deepEqual(await rows("select listing_type, list_price::int as price from site_miami.listing where property_id = $1 order by 1", [got[0].property_id]),
+    [{ listing_type: "For Rent", price: 4500 }, { listing_type: "For Sale", price: got[3].price }]);
+  await db.query("rollback");
 });
 
 test("50 the setup check passes, and one line switches loading off again", async () => {

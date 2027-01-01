@@ -15,13 +15,18 @@ enters in Vercel. The key is never in this repository, in a log or in a chat.
 | `mapping/reso-to-neon.json` | Which feed fields are stored, and which are never stored |
 | `api/`, `vercel.json` | The two scheduled jobs. They have no public address |
 | `setup/neon-setup.sql` | Everything above in one paste for Neon. Made by `npm run setup:sql`; never edit it by hand |
-| `test/` | 37 tests on a throwaway Postgres with invented listings |
+| `test/` | 38 tests on a throwaway Postgres with invented listings |
 
 ## The load rule
 
-Homes for sale (Active and Coming Soon, Residential, IDX-cleared) in zip code 33176, Pinecrest and Palmetto Bay.
-At most 250. When more match, every 33176 home is kept first, then the newest elsewhere. Rentals, land and closed
-homes are not loaded. Everything loads hidden: a home appears on the website only after display is switched on.
+Active and Coming Soon, IDX-cleared listings in zip code 33176, Kendall (33173, 33183, 33186), Pinecrest and
+Palmetto Bay: homes and condos for sale, rentals, 2-4 family and land. Commercial property and closed listings are
+not loaded. Each listing is marked For Sale or For Rent; for a rental the price is the monthly rent. A home that is
+both for sale and for rent is one property with two listings.
+
+The limit starts at 750 and is raised with `ops.set_miami_limit`. When more match, every 33176 listing is kept
+first, then the newest elsewhere. Everything loads hidden: a listing appears on the website only after display is
+switched on.
 
 ## Owner commands (Neon SQL Editor)
 
@@ -29,7 +34,7 @@ homes are not loaded. Everything loads hidden: a home appears on the website onl
 select * from ops.check_setup();                                   -- pass or fail summary, counts only
 select * from ops.create_logins('<the Neon host>');                -- the four limited logins, shown once
 select ops.start_miami_load('<Bridge agreement name and date>', '<who approves>');
-select ops.set_miami_limit(250);
+select ops.set_miami_limit(750);                                   -- up to 5000
 select ops.stop_miami_load();
 select ops.enable_miami_display('<MLS disclaimer wording>');       -- nothing shows before this
 select ops.disable_miami_display();

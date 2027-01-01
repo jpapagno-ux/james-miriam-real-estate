@@ -118,6 +118,8 @@ export async function countMiami(db, bridge, SOURCE = MIAMI) {
     wouldLoadByArea: perArea(kept),
     funnel: { forSaleInTheSearchArea: rows.length, inAnApprovedArea: inArea.length, clearedForIdx: allowed.length, matchTheRule: matched.length },
     status: tally(matched, (x) => x.r.StandardStatus),
+    matchingByType: tally(matched, (x) => baseType(x.r)),
+    wouldLoadByType: tally(kept, (x) => baseType(x.r)),
     homeTypes: tally(matched, (x) => x.r.PropertySubType),
     propertyTypesSeen: tally(allowed, (x) => x.r.PropertyType),
     sellerAllowsInternet: tally(matched, (x) => x.r.InternetEntireListingDisplayYN),
