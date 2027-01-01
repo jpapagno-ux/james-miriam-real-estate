@@ -76,7 +76,7 @@ create table core.load_rule (
   source_code     text primary key references core.source_system,
   place_slugs     text[] not null check (cardinality(place_slugs) > 0),
   statuses        text[] not null check (cardinality(statuses) > 0 and statuses <@ array['Active','Active Under Contract','Pending','Coming Soon']),
-  property_types  text[] not null check (cardinality(property_types) > 0 and property_types <@ array['Residential','Land']),
+  property_types  text[] not null check (cardinality(property_types) > 0 and property_types <@ array['Residential','Residential Lease','Residential Income','Land']),
   waterfront_only boolean not null default true,
   min_price       numeric(14,2) check (min_price > 0),
   max_listings    int not null default 250 check (max_listings between 1 and 250),
@@ -164,7 +164,7 @@ create table core.property (
   latitude           numeric(9,6),
   longitude          numeric(9,6),
   property_type      text not null default 'Residence'
-                       check (property_type in ('Residence','New Construction','New Development','Vacant Lot')),
+                       check (property_type in ('Residence','New Construction','New Development','Vacant Lot','Multi-Family')),
   airtable_record_id text unique,
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now(),
@@ -184,6 +184,7 @@ create table core.listing (
   property_id           text not null references core.property,
   standard_status       text not null check (standard_status in
                           ('Active','Active Under Contract','Pending','Coming Soon','Hold','Withdrawn','Canceled','Expired','Closed','Sample')),
+  listing_type          text not null default 'For Sale' check (listing_type in ('For Sale','For Rent')), -- For Rent: list_price is the monthly rent
   list_price            numeric(14,2) check (list_price > 0),
   original_list_price   numeric(14,2),
   bedrooms              int check (bedrooms >= 0),
